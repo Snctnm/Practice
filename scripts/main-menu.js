@@ -1,6 +1,7 @@
 const screens = {
     menu: document.getElementById('screen-menu'),
-    puhosos: document.getElementById('screen-puhosos')
+    puhosos: document.getElementById('screen-puhosos'),
+    nodes: document.getElementById('screen-nodes')
 };
 
 let currentScreen = 'menu';
@@ -79,9 +80,18 @@ function showScreen(screenName) {
     currentScreen = screenName;
 }
 
+function initPuhososScreen() {
+    renderPuhososSystems();
+}
+
 document.getElementById('btn-start').addEventListener('click', () => {
     startMusic();
     showScreen('puhosos');
+    initPuhososScreen();
+});
+
+document.getElementById('btn-back-to-menu').addEventListener('click', () => {
+    showScreen('menu');
 });
 
 document.getElementById('btn-settings').addEventListener('click', () => {
@@ -111,5 +121,3 @@ if (volumeSlider) {
         updateVolume(value);
     });
 }
-
-startMusic();

@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/main-menu.css">
     <link rel="stylesheet" href="css/puhosos.css">
 </head>
@@ -36,8 +37,33 @@
     </section>
 
     <section id="screen-puhosos" class="screen hidden">
-        <div class="puhosos-container">
-            <h1 class="game-title">ПУХОСОС ЕЩЕ НЕ ГОТОВ</h1>
+        <header class="puhosos-header">
+            <button id="btn-back-to-menu" class="btn-small">В меню</button>
+            <h2>Бортовая система</h2>
+            <div class="mission-progress">
+                <span id="progress-count">0/5</span> систем восстановлено
+            </div>
+        </header>
+
+        <div class="puhosos-layout">
+            <div class="puhosos-visual">
+                <div id="task-markers" class="task-markers-container"></div>
+            </div>
+
+            <div class="task-panel">
+            <h3>Бортовые системы</h3>
+            <div id="task-list" class="task-list"></div>
+            
+                <div class="mission-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+
+                <div class="puhosos-hint" id="puhosos-hint">
+                    Выберите систему для диагностики
+                </div>
+            </div>
         </div>
     </section>
 
@@ -50,6 +76,7 @@
     <audio id="bg-music" loop preload="auto">
         <source src="assets/audio/bg-music.mp3" type="audio/mpeg">
     </audio>
+    <script src="scripts/puhosos.js"></script>
     <script src="scripts/main-menu.js"></script>
 </body>
 </html>

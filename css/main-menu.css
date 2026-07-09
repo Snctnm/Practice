@@ -12,33 +12,6 @@
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
-body {
-    font-family: 'Segoe UI', Roboto, sans-serif;
-    background-color: var(--bg-dark);
-    color: var(--text-main);
-    height: 100vh;
-    overflow: hidden;
-}
-
-.screen {
-    display: none;
-    width: 100vw;
-    height: 100vh;
-    position: absolute;
-    top: 0;
-    left: 0;
-    background: var(--bg-dark);
-}
-
-.screen-active {
-    display: flex;
-    flex-direction: column;
-}
-
-.hidden {
-    display: none !important;
-}
-
 #screen-menu {
     justify-content: center;
     align-items: center;
@@ -85,7 +58,7 @@ body {
 
 .btn-primary {
     background: transparent;
-    color: #72858a;
+    color: #ae5bdf44;
     border: 5px solid var(--accent-red);
 }
 

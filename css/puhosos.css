@@ -1,38 +1,178 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
-body {
-    font-family: 'Segoe UI', Roboto, sans-serif;
-    background-color: var(--bg-dark);
-    color: var(--text-main);
-    height: 100vh;
-    overflow: hidden;
-}
-
-.screen {
-    display: none;
-    width: 100vw;
-    height: 100vh;
-    position: absolute;
-    top: 0;
-    left: 0;
-    background: var(--bg-dark);
-}
-
-.screen-active {
-    display: flex;
-    flex-direction: column;
-}
-
-.hidden {
-    display: none !important;
-}
-
 #screen-puhosos {
-    justify-content: center;
-    align-items: center;
-    background: linear-gradient(rgba(5, 8, 16, 0.8), rgba(5, 8, 16, 0.8)), url('../assets/images/puhosos-background.png');
+    justify-content: flex-start;
+    align-items: stretch;
+    background: url('../assets/images/puhosos-background.png');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    background-attachment: fixed;
+}
+
+.puhosos-layout {
+    display: flex;
+    flex: 1;
+    width: 100%;
+    padding: 50px;
+    gap: 20px;
+    min-height: calc(100% - 110px);
+    overflow: hidden;
+    min-width: 0;
+}
+
+.puhosos-visual {
+    flex: 1.6;
+    min-width: 0;
+    position: relative;
+    background: transparent;
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+}
+
+.task-panel {
+    flex: 0 0 350px;
+    display: flex;
+    flex-direction: column;
+    padding: 22px;
+    background: rgba(4, 10, 21, 0.95);
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    color: var(--text-main);
+    min-height: 100%;
+    min-width: 320px;
+    overflow: hidden;
+}
+
+.puhosos-hint {
+    margin-top: auto;
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    min-height: 110px;
+    white-space: pre-wrap;
+    line-height: 1.4;
+    font-size: 0.95rem;
+}
+
+.puhosos-image {
+    display: none;
+}
+
+.puhosos-placeholder {
+    font-size: 4rem;
+    color: var(--text-muted);
+    position: absolute;
+}
+
+.task-markers-container {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: 2;
+}
+
+.task-marker {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.task-marker .marker-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    transition: all 0.3s;
+}
+
+.task-marker .marker-label {
+    margin-top: 5px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+    white-space: nowrap;
+}
+
+.task-marker[data-status="active"] .marker-icon {
+    background: var(--accent-red);
+    animation: markerPulse 2s infinite;
+}
+.task-marker[data-status="active"]:hover .marker-icon {
+    transform: scale(1.2);
+}
+
+.task-marker[data-status="completed"] .marker-icon {
+    background: var(--accent-green);
+    animation: none;
+}
+
+@keyframes markerPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 51, 102, 0.6); }
+    50% { box-shadow: 0 0 0 15px rgba(255, 51, 102, 0); }
+}
+
+.task-list {
+    margin-bottom: 20px;
+    max-height: 40vh;
+    overflow-y: auto;
+}
+
+.task-item {
+    padding: 12px;
+    margin-bottom: 8px;
+    background: var(--bg-darker);
+    border-radius: 8px;
+    cursor: pointer;
+    border-left: 4px solid transparent;
+    transition: all 0.2s;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.task-item:hover { background: #1a2235; }
+.task-item.active { border-left-color: var(--accent-red); background: rgba(255, 51, 102, 0.1); }
+.task-item.locked { opacity: 0.5; pointer-events: none; }
+.task-item.completed { border-left-color: var(--accent-green); opacity: 0.7; }
+
+.task-item .status-badge {
+    font-size: 0.8rem;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: #333;
+}
+
+.task-item.active .status-badge { background: var(--accent-red); color: #000; }
+.task-item.completed .status-badge { background: var(--accent-green); color: #000; }
+
+.mission-progress {
+    margin: 20px 0;
+}
+
+.progress-bar {
+    height: 8px;
+    background: #2a344d;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-red), var(--accent-green));
+    width: 0%;
+    transition: width 0.5s ease;
 }
