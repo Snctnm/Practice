@@ -1,178 +1,272 @@
-* { margin: 0; padding: 0; box-sizing: border-box; }
-
-#screen-puhosos {
-    justify-content: flex-start;
-    align-items: stretch;
-    background: url('../assets/images/puhosos-background.png');
+#screen-missions {
+    justify-content: center;
+    align-items: center;
+    background:
+        linear-gradient(135deg, rgba(6, 8, 13, 0.82), rgba(11, 17, 26, 0.9)),
+        url('../assets/images/puhosos-background.png');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
 }
 
-.puhosos-layout {
-    display: flex;
-    flex: 1;
-    width: 100%;
-    padding: 50px;
-    gap: 20px;
-    min-height: calc(100% - 110px);
-    overflow: hidden;
-    min-width: 0;
+.mission-screen-shell {
+    width: min(1240px, 96vw);
 }
 
-.puhosos-visual {
-    flex: 1.6;
-    min-width: 0;
-    position: relative;
-    background: transparent;
-    border-radius: 20px;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 400px;
+.mission-screen-card {
+    background: rgba(15, 20, 28, 0.94);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 0 16px 40px var(--shadow);
 }
 
-.task-panel {
-    flex: 0 0 350px;
+.mission-screen-header {
     display: flex;
-    flex-direction: column;
-    padding: 22px;
-    background: rgba(4, 10, 21, 0.95);
-    border-radius: 16px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
-    color: var(--text-main);
-    min-height: 100%;
-    min-width: 320px;
-    overflow: hidden;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
 }
 
-.puhosos-hint {
-    margin-top: auto;
-    padding: 16px;
-    background: rgba(255, 255, 255, 0.05);
-    border-radius: 12px;
-    min-height: 110px;
-    white-space: pre-wrap;
-    line-height: 1.4;
+.mission-screen-header h2 {
+    margin: 0;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
     font-size: 0.95rem;
 }
 
-.puhosos-image {
-    display: none;
-}
-
-.puhosos-placeholder {
-    font-size: 4rem;
+.mission-screen-subtitle {
+    margin-top: 8px;
     color: var(--text-muted);
-    position: absolute;
+    max-width: 620px;
+    line-height: 1.5;
 }
 
-.task-markers-container {
-    position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-    z-index: 2;
+.mission-layout {
+    display: grid;
+    grid-template-columns: 1.3fr 0.8fr;
+    gap: 16px;
 }
 
-.task-marker {
+.mission-scene-panel {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 10px;
+}
+
+.mission-scene {
+    position: relative;
+    min-height: 500px;
+    border-radius: 16px;
+    overflow: hidden;
+    background:
+        linear-gradient(135deg, rgba(6, 8, 13, 0.55), rgba(11, 17, 26, 0.72)),
+        url('../assets/images/puhosos-background.png');
+    background-size: cover;
+    background-position: center;
+}
+
+.mission-scene::before {
+    content: '';
     position: absolute;
-    width: 60px;
-    height: 60px;
+    inset: 0;
+    background: radial-gradient(circle at 20% 20%, rgba(110, 231, 255, 0.16), transparent 28%);
+    pointer-events: none;
+}
+
+.mission-markers {
+    position: absolute;
+    inset: 0;
+}
+
+.mission-marker {
+    position: absolute;
     transform: translate(-50%, -50%);
+    border: none;
+    background: transparent;
     cursor: pointer;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    transition: all 0.3s ease;
+    gap: 6px;
+    z-index: 3;
 }
 
-.task-marker .marker-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.2rem;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
-    transition: all 0.3s;
+.mission-marker .marker-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    border: 2px solid rgba(255, 255, 255, 0.92);
+    background: linear-gradient(135deg, #ff7a6b, var(--accent-danger));
+    box-shadow: 0 0 0 0 rgba(255, 93, 93, 0.55), inset 0 0 0 3px rgba(255,255,255,0.2);
+    animation: missionPulse 1.2s infinite;
+    position: relative;
 }
 
-.task-marker .marker-label {
-    margin-top: 5px;
-    font-size: 0.75rem;
-    font-weight: bold;
-    text-shadow: 0 1px 3px rgba(0,0,0,0.8);
-    white-space: nowrap;
+.mission-marker .marker-dot::before {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 93, 93, 0.35);
 }
 
-.task-marker[data-status="active"] .marker-icon {
-    background: var(--accent-red);
-    animation: markerPulse 2s infinite;
-}
-.task-marker[data-status="active"]:hover .marker-icon {
-    transform: scale(1.2);
-}
-
-.task-marker[data-status="completed"] .marker-icon {
-    background: var(--accent-green);
+.mission-marker.active .marker-dot {
+    background: linear-gradient(135deg, var(--accent), #1f8fb8);
+    box-shadow: 0 0 0 6px rgba(110, 231, 255, 0.16), inset 0 0 0 3px rgba(255,255,255,0.24);
     animation: none;
 }
 
-@keyframes markerPulse {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 51, 102, 0.6); }
-    50% { box-shadow: 0 0 0 15px rgba(255, 51, 102, 0); }
+.mission-marker.active .marker-dot::before {
+    border-color: rgba(110, 231, 255, 0.38);
 }
 
-.task-list {
-    margin-bottom: 20px;
-    max-height: 40vh;
-    overflow-y: auto;
+.mission-marker-label {
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: rgba(7, 10, 15, 0.82);
+    color: var(--text-main);
+    font-size: 0.74rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
 }
 
-.task-item {
-    padding: 12px;
-    margin-bottom: 8px;
-    background: var(--bg-darker);
-    border-radius: 8px;
-    cursor: pointer;
-    border-left: 4px solid transparent;
-    transition: all 0.2s;
+.mission-info-panel {
     display: flex;
-    justify-content: space-between;
+}
+
+.mission-info-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+}
+
+.mission-info-badge {
+    display: inline-flex;
+    align-self: flex-start;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(255, 93, 93, 0.12);
+    color: var(--accent-danger);
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.mission-title {
+    margin: 0;
+    font-size: 1.2rem;
+    color: var(--accent);
+}
+
+.mission-problem-summary {
+    margin: 0;
+    color: var(--text-main);
+    line-height: 1.5;
+}
+
+.mission-problems {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.problem-chip {
+    display: flex;
     align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 10px 12px;
+    text-align: left;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-main);
+    cursor: pointer;
 }
 
-.task-item:hover { background: #1a2235; }
-.task-item.active { border-left-color: var(--accent-red); background: rgba(255, 51, 102, 0.1); }
-.task-item.locked { opacity: 0.5; pointer-events: none; }
-.task-item.completed { border-left-color: var(--accent-green); opacity: 0.7; }
+.problem-chip.active {
+    border-color: var(--accent-danger);
+    background: rgba(255, 93, 93, 0.11);
+}
 
-.task-item .status-badge {
+.problem-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: var(--accent-danger);
+    box-shadow: 0 0 0 0 rgba(255, 93, 93, 0.6);
+    animation: missionPulse 1.15s infinite;
+    flex-shrink: 0;
+}
+
+.problem-chip .problem-chip-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.problem-chip-title {
+    font-size: 0.92rem;
+    font-weight: 600;
+}
+
+.problem-chip-desc {
     font-size: 0.8rem;
-    padding: 3px 8px;
-    border-radius: 4px;
-    background: #333;
+    color: var(--text-muted);
 }
 
-.task-item.active .status-badge { background: var(--accent-red); color: #000; }
-.task-item.completed .status-badge { background: var(--accent-green); color: #000; }
-
-.mission-progress {
-    margin: 20px 0;
+.mission-detail-box {
+    padding: 12px;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.22);
+    border: 1px solid var(--border);
 }
 
-.progress-bar {
-    height: 8px;
-    background: #2a344d;
-    border-radius: 4px;
-    overflow: hidden;
+.mission-detail-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 6px;
 }
 
-.progress-fill {
-    height: 100%;
-    background: linear-gradient(90deg, var(--accent-red), var(--accent-green));
-    width: 0%;
-    transition: width 0.5s ease;
+.mission-problem-details {
+    color: var(--text-main);
+    line-height: 1.5;
+}
+
+.mission-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: auto;
+}
+
+.mission-start-btn {
+    min-width: 180px;
+}
+
+@keyframes missionPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 93, 93, 0.45); }
+    50% { box-shadow: 0 0 0 8px rgba(255, 93, 93, 0); }
+}
+
+@media (max-width: 980px) {
+    .mission-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .mission-info-card {
+        min-height: 280px;
+    }
 }

@@ -1,57 +1,28 @@
-﻿let currentSystemId = null;
+﻿import { LEVELS } from './levels.js';
 
-const puhososSystems = {
-    wheels: {
-        id: 'wheels',
-        title: 'Колеса',
+let currentSystemId = null;
+
+function getMissionSystems() {
+    return LEVELS.map((level) => ({
+        id: `mission-${level.id}`,
+        title: level.title,
         status: 'active',
-        position: { top: '50%', left: '50%' },
-        description: 'Одно из колес вышло из строя, энергия не распределяется равномерно.',
-        hint: 'Вам нужно отбалансировать мощность между левой и правой сторонами марсохода.'
-    },
-    camera: {
-        id: 'camera',
-        title: 'Камера',
-        status: 'active',
-        position: { top: '35%', left: '80%' },
-        description: 'Прибор Sherlock застрял с пылезащитной крышкой, автофокус не работает.',
-        hint: 'Отключите сломанный внутренний фокус и переназначьте фокусировку на руку.'
-    },
-    arm: {
-        id: 'arm',
-        title: 'Хватайка',
-        status: 'active',
-        position: { top: '35%', left: '88%' },
-        description: 'Рука-манипулятор потеряла связь из-за поврежденного кабеля.',
-        hint: 'Переключитесь на резервный кабель и активируйте нагрев для разблокировки.'
-    },
-    battery: {
-        id: 'battery',
-        title: 'Аккумуляторы',
-        status: 'active',
-        position: { top: '30%', left: '50%' },
-        description: 'Температура аккумуляторов выходит за безопасный диапазон.',
-        hint: 'Стабилизируйте температуру, чтобы стрелка осталась в зеленой зоне.'
-    },
-    comms: {
-        id: 'comms',
-        title: 'Связь',
-        status: 'active',
-        position: { top: '35%', left: '60%' },
-        description: 'Антенна застряла и не может навестись на Землю.',
-        hint: 'Переключитесь на резервную шину и проведите калибровку наведения.'
-    }
-};
+        position: level.position || { top: '50%', left: '50%' },
+        description: level.problem,
+        hint: level.hint || level.subtitle
+    }));
+}
 
 function renderPuhososSystems() {
     const markersContainer = document.getElementById('task-markers');
     const taskList = document.getElementById('task-list');
     if (!markersContainer || !taskList) return;
 
+    const systems = getMissionSystems();
     markersContainer.innerHTML = '';
     taskList.innerHTML = '';
 
-    Object.values(puhososSystems).forEach(sys => {
+    systems.forEach((sys) => {
         const marker = document.createElement('div');
         marker.className = 'task-marker';
         marker.dataset.system = sys.id;
@@ -81,23 +52,25 @@ function renderPuhososSystems() {
 }
 
 function selectSystem(systemId) {
-    const sys = puhososSystems[systemId];
+    const systems = getMissionSystems();
+    const sys = systems.find((item) => item.id === systemId);
     if (!sys || sys.status === 'completed') return;
 
     currentSystemId = systemId;
-    document.querySelectorAll('.task-marker, .task-item').forEach(el => {
+    document.querySelectorAll('.task-marker, .task-item').forEach((el) => {
         el.classList.toggle('active', el.dataset.system === systemId);
     });
 
     const hintElement = document.getElementById('puhosos-hint');
     if (hintElement) {
-        hintElement.textContent = sys.description + '\n' + sys.hint;
+        hintElement.textContent = `${sys.description}\n${sys.hint}`;
     }
 }
 
 function updateProgress() {
-    const completedCount = Object.values(puhososSystems).filter(sys => sys.status === 'completed').length;
-    const totalCount = Object.keys(puhososSystems).length;
+    const systems = getMissionSystems();
+    const completedCount = systems.filter((sys) => sys.status === 'completed').length;
+    const totalCount = systems.length;
     const progressCount = document.getElementById('progress-count');
     const progressFill = document.getElementById('progress-fill');
 

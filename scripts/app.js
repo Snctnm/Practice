@@ -1,0 +1,190 @@
+import { LEVELS } from './levels.js';
+import { NodeEditor } from './editor.js';
+
+const screens = {
+  menu: document.getElementById('screen-menu'),
+  missions: document.getElementById('screen-missions'),
+  editor: document.getElementById('screen-editor')
+};
+
+const bgMusic = document.getElementById('bg-music');
+const menuButtons = document.querySelector('.menu-buttons');
+const settingsPanel = document.getElementById('settings-panel');
+const volumeSlider = document.getElementById('volume-slider');
+
+let settings = { music: true, volume: 0.1 };
+let musicPlaying = false;
+let currentLevelIndex = 0;
+let currentProblemIndex = 0;
+
+if (bgMusic) {
+  bgMusic.volume = settings.volume;
+}
+
+function startMusic() {
+  if (!settings.music || musicPlaying || !bgMusic) return;
+  bgMusic.play().catch(() => {});
+  musicPlaying = true;
+}
+
+function stopMusic() {
+  if (!bgMusic) return;
+  bgMusic.pause();
+  bgMusic.currentTime = 0;
+  musicPlaying = false;
+}
+
+function showScreen(screenName) {
+  Object.values(screens).forEach((screen) => {
+    if (screen) {
+      screen.classList.remove('screen-active');
+      screen.classList.add('hidden');
+    }
+  });
+
+  const target = screens[screenName];
+  if (target) {
+    target.classList.remove('hidden');
+    target.classList.add('screen-active');
+  }
+}
+
+function openSettings() {
+  if (menuButtons) menuButtons.classList.add('hidden');
+  if (settingsPanel) settingsPanel.classList.remove('hidden');
+}
+
+function closeSettings() {
+  if (menuButtons) menuButtons.classList.remove('hidden');
+  if (settingsPanel) settingsPanel.classList.add('hidden');
+}
+
+function updateMissionDetails() {
+  const titleEl = document.getElementById('mission-title');
+  const summaryEl = document.getElementById('mission-problem-summary');
+  const detailsEl = document.getElementById('mission-problem-details');
+  const problemsEl = document.getElementById('mission-problems');
+  const markersEl = document.getElementById('mission-markers');
+
+  const level = LEVELS[currentLevelIndex];
+  if (!level) return;
+
+  if (titleEl) titleEl.textContent = level.title;
+  if (summaryEl) summaryEl.textContent = level.problem;
+  if (detailsEl) detailsEl.textContent = level.problems[currentProblemIndex]?.text || level.problem;
+
+  if (markersEl) {
+    markersEl.querySelectorAll('.mission-marker').forEach((marker) => {
+      marker.classList.toggle('active', Number(marker.dataset.index) === currentLevelIndex);
+    });
+  }
+
+  if (problemsEl) {
+    problemsEl.innerHTML = level.problems.map((problem, index) => `
+      <button class="problem-chip ${index === currentProblemIndex ? 'active' : ''}" data-problem-index="${index}">
+        <span class="problem-dot"></span>
+        <span class="problem-chip-text">
+          <span class="problem-chip-title">${problem.text}</span>
+          <span class="problem-chip-desc">${problem.critical ? 'Критично' : 'Нужно проверить'}</span>
+        </span>
+      </button>
+    `).join('');
+
+    problemsEl.querySelectorAll('.problem-chip').forEach((button) => {
+      button.addEventListener('click', () => {
+        currentProblemIndex = Number(button.dataset.problemIndex);
+        updateMissionDetails();
+      });
+    });
+  }
+}
+
+function renderMissionList() {
+  const markersEl = document.getElementById('mission-markers');
+  if (!markersEl) return;
+
+  markersEl.innerHTML = LEVELS.map((level, index) => `
+    <button class="mission-marker ${index === currentLevelIndex ? 'active' : ''}" data-index="${index}" style="left: ${level.position?.left || '50%'}; top: ${level.position?.top || '50%'};">
+      <span class="marker-dot"></span>
+      <span class="mission-marker-label">${level.title}</span>
+    </button>
+  `).join('');
+
+  markersEl.querySelectorAll('.mission-marker').forEach((button) => {
+    button.addEventListener('click', () => {
+      currentLevelIndex = Number(button.dataset.index);
+      currentProblemIndex = 0;
+      updateMissionDetails();
+    });
+  });
+
+  updateMissionDetails();
+}
+
+function initEditor() {
+  const canvas = document.getElementById('editor-canvas');
+  const svg = document.getElementById('connections-svg');
+  const palette = document.getElementById('node-palette');
+  if (!canvas || !svg || !palette) return;
+
+  const editor = new NodeEditor(canvas, svg, palette, () => {});
+  editor.initEvents();
+
+  const loadLevel = (index) => {
+    const level = LEVELS[index];
+    if (!level) return;
+    editor.clear();
+    editor.setPalette(level.palette);
+    document.getElementById('level-badge').textContent = `УРОВЕНЬ ${level.id}/${LEVELS.length}`;
+    document.getElementById('level-title').textContent = level.title;
+    document.getElementById('problem-list').innerHTML = level.problems.map((p) => `
+      <li class="problem-item"><span class="p-status critical">CRITICAL</span><span>${p.text}</span></li>
+    `).join('');
+  };
+
+  document.getElementById('btn-start')?.addEventListener('click', () => {
+    loadLevel(currentLevelIndex);
+    showScreen('editor');
+  });
+
+  document.getElementById('btn-restart')?.addEventListener('click', () => loadLevel(currentLevelIndex));
+  document.getElementById('btn-prev-level')?.addEventListener('click', () => {
+    currentLevelIndex = Math.max(0, currentLevelIndex - 1);
+    loadLevel(currentLevelIndex);
+  });
+  document.getElementById('btn-next-level')?.addEventListener('click', () => {
+    currentLevelIndex = Math.min(LEVELS.length - 1, currentLevelIndex + 1);
+    loadLevel(currentLevelIndex);
+  });
+
+  loadLevel(0);
+}
+
+document.getElementById('btn-open-missions')?.addEventListener('click', () => {
+  startMusic();
+  renderMissionList();
+  showScreen('missions');
+});
+
+window.showEditorScreen = () => showScreen('editor');
+
+initEditor();
+
+document.getElementById('btn-settings')?.addEventListener('click', openSettings);
+document.getElementById('btn-back-to-main-menu')?.addEventListener('click', closeSettings);
+document.getElementById('btn-back-to-menu')?.addEventListener('click', () => showScreen('menu'));
+document.getElementById('btn-back-to-missions')?.addEventListener('click', () => showScreen('missions'));
+
+document.getElementById('music-toggle')?.addEventListener('click', function () {
+  settings.music = !settings.music;
+  this.classList.toggle('active', settings.music);
+  this.textContent = settings.music ? 'Вкл' : 'Выкл';
+  settings.music ? startMusic() : stopMusic();
+});
+
+volumeSlider?.addEventListener('input', (event) => {
+  settings.volume = Number(event.target.value) / 100;
+  if (bgMusic) bgMusic.volume = settings.volume;
+});
+
+window.showEditorScreen = () => showScreen('editor');
