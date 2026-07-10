@@ -35,6 +35,7 @@
     color: #fcde9f;
     text-shadow: 5px 0 11px rgba(255, 250, 110, 0.537);
 }
+
 /*Надпись под пухососом*/
 .subtitle {
     font-family: "JetBrains Mono", sans-serif;
@@ -45,6 +46,7 @@
     /* text-transform: ; */
 }
 
+/*Общие настройки кнопок в главном меню*/
 /* сами кнопки обе */
 .menu-buttons {
     display: flex;
@@ -73,16 +75,18 @@
 }
 
 
+/*Панель настроек*/
 .settings-panel {
     margin-top: 24px;
     padding: 24px;
     background: rgba(15, 20, 28, 0.95);
     border: 1px solid var(--border);
-    border-radius: 18px;
+    border-radius: 180px;
     min-width: 360px;
     box-shadow: 0 12px 32px var(--shadow);
 }
 
+/*Надпись "Настройки" в панеле настроек*/
 .settings-panel h2 {
     margin: 0 0 12px;
     color: var(--accent);
@@ -91,6 +95,7 @@
     font-size: 0.95rem;
 }
 
+/*Предметы на панеле настроек*/
 .setting-item {
     display: flex;
     justify-content: space-between;
@@ -99,10 +104,13 @@
     border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
-.setting-item:last-child { border-bottom: none; }
+/*Надписи "Музыка/Громкость" на панеле настроек*/
 .setting-item label { color: var(--text-muted); }
+
+/*Полоска громкости на панеле настроек*/
 .setting-item input[type="range"] { width: 140px; accent-color: var(--accent); }
 
+/*Кнопка вкл/выкл музыки на панеле настроек*/
 .toggle-btn {
     padding: 8px 12px;
     border-radius: 999px;
@@ -111,11 +119,13 @@
     color: var(--text-main);
 }
 
+/*Цвет кнопки при вкл музыки на панеле настроек*/
 .toggle-btn.active {
     background: linear-gradient(180deg, #1d7d8f, #144b60);
     border-color: #2a7d90;
 }
 
+/*Настройка скрывающая панель настроек*/
 .menu-buttons.hidden,
 #settings-panel.hidden {
     display: none !important;
