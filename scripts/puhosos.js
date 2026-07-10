@@ -15,7 +15,7 @@ function getMissionSystems() {
 
 function renderPuhososSystems() {
     const markersContainer = document.getElementById('task-markers');
-    const taskList = document.getElementById('task-list');
+    const taskList = document.getElementById('task-list');w
     if (!markersContainer || !taskList) return;
 
     const systems = getMissionSystems();

@@ -34,6 +34,8 @@ function stopMusic() {
   musicPlaying = false;
 }
 
+let editor;
+
 function showScreen(screenName) {
   Object.values(screens).forEach((screen) => {
     if (screen) {
@@ -46,6 +48,9 @@ function showScreen(screenName) {
   if (target) {
     target.classList.remove('hidden');
     target.classList.add('screen-active');
+    if (screenName === 'editor') {
+      editor?.refresh();
+    }
   }
 }
 
@@ -127,14 +132,13 @@ function initEditor() {
   const palette = document.getElementById('node-palette');
   if (!canvas || !svg || !palette) return;
 
-  const editor = new NodeEditor(canvas, svg, palette, () => {});
+  editor = new NodeEditor(canvas, svg, palette, () => {});
   editor.initEvents();
 
   const loadLevel = (index) => {
     const level = LEVELS[index];
     if (!level) return;
-    editor.clear();
-    editor.setPalette(level.palette);
+    editor.setLevel(level);
     document.getElementById('level-badge').textContent = `УРОВЕНЬ ${level.id}/${LEVELS.length}`;
     document.getElementById('level-title').textContent = level.title;
     document.getElementById('problem-list').innerHTML = level.problems.map((p) => `
@@ -147,7 +151,6 @@ function initEditor() {
     showScreen('editor');
   });
 
-  document.getElementById('btn-restart')?.addEventListener('click', () => loadLevel(currentLevelIndex));
   document.getElementById('btn-prev-level')?.addEventListener('click', () => {
     currentLevelIndex = Math.max(0, currentLevelIndex - 1);
     loadLevel(currentLevelIndex);
@@ -159,6 +162,26 @@ function initEditor() {
 
   loadLevel(0);
 }
+
+const runButton = document.getElementById('btn-run');
+const restartButton = document.getElementById('btn-restart');
+
+runButton?.addEventListener('click', () => {
+  if (!editor) {
+    console.warn('Editor not initialized before validateGraph');
+    initEditor();
+  }
+  editor?.validateGraph();
+});
+
+restartButton?.addEventListener('click', () => {
+  if (!editor) {
+    console.warn('Editor not initialized before restart');
+    initEditor();
+  }
+  loadLevel(currentLevelIndex);
+  editor?.refresh();
+});
 
 document.getElementById('btn-open-missions')?.addEventListener('click', () => {
   startMusic();

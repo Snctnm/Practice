@@ -1,19 +1,31 @@
-import { getNodeDef, createNodeId } from './nodes.js';
+import { getNodeDef } from './nodes.js';
+
+const LiteGraph = window.LiteGraph;
 
 export class NodeEditor {
   constructor(canvasEl, svgEl, paletteEl, onChange) {
-    this.canvas = canvasEl;
+    this.canvasEl = canvasEl;
+    if (!(this.canvasEl instanceof HTMLCanvasElement)) {
+      const fallbackCanvas = document.createElement('canvas');
+      fallbackCanvas.id = canvasEl?.id || 'editor-canvas';
+      fallbackCanvas.className = canvasEl?.className || 'editor-canvas';
+      canvasEl?.replaceWith(fallbackCanvas);
+      this.canvasEl = fallbackCanvas;
+    }
     this.svg = svgEl;
     this.palette = paletteEl;
     this.onChange = onChange || (() => {});
 
     this.nodes = [];
     this.connections = [];
-    this.dragState = null;
-    this.connectState = null;
-    this.tempLine = null;
     this.selectedNode = null;
     this.paletteTypes = [];
+    this.level = null;
+    this.graph = null;
+    this.canvas = null;
+    this.initialized = false;
+    this.validationErrors = [];
+    this.nodeTypes = new Map();
   }
 
   setPalette(types) {
@@ -38,22 +50,38 @@ export class NodeEditor {
   }
 
   initEvents() {
-    this.canvas.addEventListener('dragover', (e) => { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; });
-    this.canvas.addEventListener('drop', (e) => this.onCanvasDrop(e));
+    if (this.initialized) return;
+    this.initialized = true;
 
-    this.canvas.addEventListener('mousedown', (e) => this.onCanvasMouseDown(e));
-    document.addEventListener('mousemove', (e) => this.onMouseMove(e));
-    document.addEventListener('mouseup', (e) => this.onMouseUp(e));
+    if (!LiteGraph?.LGraph || !LiteGraph?.LGraphCanvas) return;
 
-    this.svg.addEventListener('contextmenu', (e) => e.preventDefault());
-    this.svg.addEventListener('mousedown', (e) => this.onConnectionClick(e));
+    this.graph = new LiteGraph.LGraph();
+    this.graph._editor = this;
+    this.canvas = new LiteGraph.LGraphCanvas(this.canvasEl, this.graph);
+    this.canvas.allow_drag_canvas = true;
+    this.canvas.allow_zoom = true;
+    this.canvas.background_color = '#0b1018';
+    this.canvas.resize();
+    this.canvas.draw();
+
+    this.canvas.canvas.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'copy';
+    });
+
+    this.canvas.onDropItem = (e) => {
+      this.onCanvasDrop(e);
+      return true;
+    };
+
+    this.canvasEl.addEventListener('contextmenu', (e) => e.preventDefault());
+
+    window.addEventListener('resize', () => this.canvas?.resize());
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Delete' || e.key === 'Backspace') {
-        if (this.selectedNode) {
-          this.removeNode(this.selectedNode);
-          this.selectedNode = null;
-        }
+      if (e.key === 'Delete' || e.key === 'Backspace' && this.selectedNode) {
+        this.removeNode(this.selectedNode);
+        this.selectedNode = null;
       }
     });
   }
@@ -62,279 +90,208 @@ export class NodeEditor {
     e.preventDefault();
     const type = e.dataTransfer.getData('text/plain');
     if (!type || !getNodeDef(type)) return;
-    const rect = this.canvas.getBoundingClientRect();
-    const x = e.clientX - rect.left - 65;
-    const y = e.clientY - rect.top - 30;
+
+    const rect = this.canvasEl.getBoundingClientRect();
+    const x = Math.max(20, e.clientX - rect.left - 30);
+    const y = Math.max(20, e.clientY - rect.top - 30);
     this.addNode(type, x, y);
   }
 
   addNode(type, x, y) {
-    const id = createNodeId();
-    const node = { id, type, x: Math.max(0, x), y: Math.max(0, y) };
-    this.nodes.push(node);
-    this.renderNode(node);
+    if (!this.graph) this.initEvents();
+    const def = getNodeDef(type);
+    if (!def) return null;
+
+    const nodeClassName = this.ensureNodeClass(type, def);
+    const node = LiteGraph.createNode(nodeClassName);
+    node.title = `${def.icon} ${def.title}`;
+    node.properties = { type };
+    node.pos = [Math.max(20, x), Math.max(20, y)];
+    this.graph.add(node);
+    this.nodes.push({ id: node.id, type, node });
+    this.canvas?.draw();
     this.onChange();
+    this.validateGraph();
     return node;
   }
 
-  renderNode(node) {
-    const def = getNodeDef(node.type);
-    if (!def) return;
+  ensureNodeClass(type, def) {
+    if (this.nodeTypes.has(type)) return this.nodeTypes.get(type);
 
-    let el = this.canvas.querySelector(`[data-id="${node.id}"]`);
-    if (!el) {
-      el = document.createElement('div');
-      el.className = 'canvas-node';
-      el.dataset.id = node.id;
-      this.canvas.appendChild(el);
-    }
+    const className = `mission/${type}`;
 
-    el.style.left = node.x + 'px';
-    el.style.top = node.y + 'px';
-    if (node.error) el.classList.add('error');
-    else el.classList.remove('error');
-    if (node.ok) el.classList.add('ok');
-    else el.classList.remove('ok');
-    if (node.running) el.classList.add('running');
-    else el.classList.remove('running');
-
-    const inputPorts = def.inputs.map((p) =>
-      `<div class="port input" data-port="${p}" data-dir="in" title="${p}">
-        <span class="port-label">${p}</span>
-      </div>`
-    ).join('');
-
-    const outputPorts = def.outputs.map((p) =>
-      `<div class="port output" data-port="${p}" data-dir="out" title="${p}">
-        <span class="port-label">${p}</span>
-      </div>`
-    ).join('');
-
-    el.innerHTML = `
-      <div class="node-header">
-        <span class="n-icon">${def.icon}</span>
-        <span class="n-title">${def.title}</span>
-        <button class="node-delete" title="Удалить">×</button>
-      </div>
-      <div class="node-ports">
-        <div class="port-group inputs">${inputPorts}</div>
-        <div class="port-group outputs">${outputPorts}</div>
-      </div>`;
-
-    el.querySelector('.node-delete').addEventListener('click', (e) => {
-      e.stopPropagation();
-      this.removeNode(node.id);
-    });
-
-    el.querySelectorAll('.port').forEach((port) => {
-      port.addEventListener('mousedown', (e) => this.onPortMouseDown(e, node));
-    });
-  }
-
-  onCanvasMouseDown(e) {
-    const nodeEl = e.target.closest('.canvas-node');
-    if (!nodeEl || e.target.closest('.port') || e.target.closest('.node-delete')) return;
-
-    const id = nodeEl.dataset.id;
-    const node = this.nodes.find((n) => n.id === id);
-    if (!node) return;
-
-    this.selectedNode = id;
-    this.canvas.querySelectorAll('.canvas-node').forEach((el) => el.classList.remove('selected'));
-    nodeEl.classList.add('selected');
-
-    const rect = this.canvas.getBoundingClientRect();
-    this.dragState = {
-      nodeId: id,
-      offsetX: e.clientX - rect.left - node.x,
-      offsetY: e.clientY - rect.top - node.y,
-    };
-    e.preventDefault();
-  }
-
-  onPortMouseDown(e, node) {
-    e.stopPropagation();
-    const portEl = e.target.closest('.port');
-    const dir = portEl.dataset.dir;
-    const port = portEl.dataset.port;
-
-    if (dir === 'out') {
-      const rect = this.canvas.getBoundingClientRect();
-      const nodeEl = this.canvas.querySelector(`[data-id="${node.id}"]`);
-      const portRect = portEl.getBoundingClientRect();
-      this.connectState = {
-        fromNode: node.id,
-        fromPort: port,
-        startX: portRect.left + portRect.width / 2 - rect.left,
-        startY: portRect.top + portRect.height / 2 - rect.top,
-      };
-      this.tempLine = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-      this.tempLine.classList.add('temp-connecting-line');
-      this.svg.appendChild(this.tempLine);
-    }
-    e.preventDefault();
-  }
-
-  onMouseMove(e) {
-    if (this.dragState) {
-      const rect = this.canvas.getBoundingClientRect();
-      const node = this.nodes.find((n) => n.id === this.dragState.nodeId);
-      if (node) {
-        node.x = Math.max(0, e.clientX - rect.left - this.dragState.offsetX);
-        node.y = Math.max(0, e.clientY - rect.top - this.dragState.offsetY);
-        const el = this.canvas.querySelector(`[data-id="${node.id}"]`);
-        if (el) {
-          el.style.left = node.x + 'px';
-          el.style.top = node.y + 'px';
-        }
-        this.renderConnections();
+    class MissionNode extends LiteGraph.LGraphNode {
+      constructor() {
+        super();
+        this.title = def.title;
+        this.color = '#2f4c7c';
+        this.bgcolor = '#1d2533';
+        this.size = [180, 70 + Math.max(def.inputs.length, def.outputs.length) * 18];
+        this.properties = { type };
+        (def.inputs || []).forEach((name) => this.addInput(name, name));
+        (def.outputs || []).forEach((name) => this.addOutput(name, name));
       }
-    }
 
-    if (this.connectState && this.tempLine) {
-      const rect = this.canvas.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      const d = this.bezierPath(this.connectState.startX, this.connectState.startY, x, y);
-      this.tempLine.setAttribute('d', d);
-
-      this.canvas.querySelectorAll('.port.input').forEach((p) => p.classList.remove('highlight'));
-      const target = document.elementFromPoint(e.clientX, e.clientY);
-      const inputPort = target?.closest?.('.port.input');
-      if (inputPort) inputPort.classList.add('highlight');
-    }
-  }
-
-  onMouseUp(e) {
-    if (this.dragState) {
-      this.dragState = null;
-      this.onChange();
-    }
-
-    if (this.connectState) {
-      const target = document.elementFromPoint(e.clientX, e.clientY);
-      const inputPort = target?.closest?.('.port.input');
-      if (inputPort) {
-        const toNodeEl = inputPort.closest('.canvas-node');
-        const toNode = toNodeEl?.dataset?.id;
-        const toPort = inputPort.dataset.port;
-        if (toNode && toNode !== this.connectState.fromNode) {
-          this.addConnection(this.connectState.fromNode, this.connectState.fromPort, toNode, toPort);
+      onConnectionsChange() {
+        if (this.graph?._editor) {
+          this.graph._editor.validateGraph();
         }
       }
-      if (this.tempLine) {
-        this.tempLine.remove();
-        this.tempLine = null;
+
+      onConnectInput(slot, outputType, outputInfo, targetNode, targetSlot) {
+        const inputType = this.inputs[slot]?.type || '*';
+        if (outputType && inputType && outputType !== inputType && inputType !== '*') {
+          this.graph?._editor?.showMessage(`Неверное соединение: ${outputType} → ${inputType}`);
+          return false;
+        }
+        return true;
       }
-      this.canvas.querySelectorAll('.port').forEach((p) => p.classList.remove('highlight'));
-      this.connectState = null;
+    }
+
+    MissionNode.title = def.title;
+    MissionNode.type = className;
+    LiteGraph.registerNodeType(className, MissionNode);
+    this.nodeTypes.set(type, className);
+    return className;
+  }
+
+  refresh() {
+    if (!this.graph) this.initEvents();
+    if (this.canvas) {
+      this.canvas.resize();
+      this.canvas.draw();
     }
   }
 
-  addConnection(fromNode, fromPort, toNode, toPort) {
-    this.connections = this.connections.filter(
-      (c) => !(c.toNode === toNode && c.toPort === toPort)
-    );
-    const exists = this.connections.some(
-      (c) => c.fromNode === fromNode && c.fromPort === fromPort && c.toNode === toNode && c.toPort === toPort
-    );
-    if (!exists) {
-      this.connections.push({ fromNode, fromPort, toNode, toPort });
-      this.renderConnections();
-      this.onChange();
-    }
-  }
-
-  onConnectionClick(e) {
-    if (e.button !== 2) return;
-    const line = e.target.closest('.connection-line');
-    if (!line) return;
-    const idx = parseInt(line.dataset.idx, 10);
-    if (!isNaN(idx)) {
-      this.connections.splice(idx, 1);
-      this.renderConnections();
-      this.onChange();
-    }
-  }
-
-  bezierPath(x1, y1, x2, y2) {
-    const cx = (x1 + x2) / 2;
-    return `M ${x1} ${y1} C ${cx} ${y1}, ${cx} ${y2}, ${x2} ${y2}`;
-  }
-
-  getPortPosition(nodeId, port, dir) {
-    const nodeEl = this.canvas.querySelector(`[data-id="${nodeId}"]`);
-    if (!nodeEl) return null;
-    const portEl = nodeEl.querySelector(`.port[data-port="${port}"][data-dir="${dir}"]`);
-    if (!portEl) return null;
-    const canvasRect = this.canvas.getBoundingClientRect();
-    const portRect = portEl.getBoundingClientRect();
-    return {
-      x: portRect.left + portRect.width / 2 - canvasRect.left,
-      y: portRect.top + portRect.height / 2 - canvasRect.top,
-    };
-  }
-
-  renderConnections(markBroken = null, markActive = null) {
-    const existing = this.svg.querySelectorAll('.connection-line, .temp-connecting-line');
-    existing.forEach((el) => {
-      if (el !== this.tempLine) el.remove();
-    });
-
-    this.connections.forEach((conn, idx) => {
-      const from = this.getPortPosition(conn.fromNode, conn.fromPort, 'out');
-      const to = this.getPortPosition(conn.toNode, conn.toPort, 'in');
-      if (!from || !to) return;
-
-      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-      path.classList.add('connection-line');
-      path.dataset.idx = idx;
-      path.setAttribute('d', this.bezierPath(from.x, from.y, to.x, to.y));
-      path.style.pointerEvents = 'stroke';
-
-      if (markBroken && markBroken.has(idx)) path.classList.add('broken');
-      if (markActive && markActive.has(idx)) path.classList.add('active');
-
-      this.svg.appendChild(path);
-    });
-  }
-
-  removeNode(id) {
-    this.nodes = this.nodes.filter((n) => n.id !== id);
-    this.connections = this.connections.filter((c) => c.fromNode !== id && c.toNode !== id);
-    const el = this.canvas.querySelector(`[data-id="${id}"]`);
-    if (el) el.remove();
-    this.renderConnections();
-    this.onChange();
+  setLevel(level) {
+    this.level = level;
+    this.clear();
+    this.setPalette(level.palette || []);
+    this.validateGraph();
   }
 
   clear() {
-    this.nodes = [];
-    this.connections = [];
-    this.selectedNode = null;
-    this.canvas.innerHTML = '';
-    this.svg.innerHTML = '';
+    if (this.graph) {
+      this.graph.clear();
+      this.nodes = [];
+      this.connections = [];
+      this.validationErrors = [];
+      this.selectedNode = null;
+      this.updateStatus();
+      this.canvas?.draw();
+    }
+  }
+
+  removeNode(nodeOrId) {
+    const id = typeof nodeOrId === 'string' ? nodeOrId : nodeOrId.id;
+    const entry = this.nodes.find((item) => item.id === id);
+    if (!entry) return;
+
+    this.graph.remove(entry.node);
+    this.nodes = this.nodes.filter((item) => item.id !== id);
+    this.connections = this.connections.filter((connection) => connection.fromNode !== id && connection.toNode !== id);
     this.onChange();
+    this.validateGraph();
   }
 
-  getState() {
-    return { nodes: [...this.nodes], connections: [...this.connections] };
+  showMessage(message) {
+    this.validationErrors = [message, ...this.validationErrors.filter((item) => item !== message)].slice(0, 8);
+    this.updateStatus();
   }
 
-  setNodeStates(states) {
-    this.nodes.forEach((n) => {
-      n.error = states.errors?.has(n.type);
-      n.ok = states.ok?.has(n.type);
-      n.running = states.running?.has(n.type);
-      this.renderNode(n);
+  validateGraph() {
+    if (!this.graph || !this.level) return [];
+
+    const errors = [];
+    const requiredChain = this.level.requiredChain || [];
+
+    const requiredEntries = requiredChain
+      .map((type) => this.nodes.find((entry) => entry.type === type))
+      .filter(Boolean);
+
+    if (requiredEntries.length !== requiredChain.length) {
+      const missingTypes = requiredChain.filter((type) => !this.nodes.some((entry) => entry.type === type));
+      errors.push(`Не хватает узлов: ${missingTypes.map((type) => getNodeDef(type)?.title || type).join(', ')}`);
+    }
+
+    requiredChain.forEach((type, index) => {
+      const current = this.nodes.find((entry) => entry.type === type);
+      if (!current) return;
+      const nextType = requiredChain[index + 1];
+      if (!nextType) return;
+
+      const nextNode = this.nodes.find((entry) => entry.type === nextType);
+      if (!nextNode) return;
+
+      const currentDef = getNodeDef(current.type);
+      const nextDef = getNodeDef(nextNode.type);
+      const sharedPort = (currentDef.outputs || []).find((name) => (nextDef.inputs || []).includes(name));
+      if (!sharedPort) {
+        errors.push(`${currentDef.title} не может напрямую передать данные в ${nextDef.title}`);
+        return;
+      }
+
+      const currentSlot = current.node.outputs.findIndex((slot) => slot.name === sharedPort);
+      const nextSlot = nextNode.node.inputs.findIndex((slot) => slot.name === sharedPort);
+      if (currentSlot < 0 || nextSlot < 0) {
+        errors.push(`Связь ${currentDef.title} → ${nextDef.title} не может быть построена`);
+        return;
+      }
+
+      const outputInfo = current.node.outputs?.[currentSlot];
+      const linkIds = outputInfo?.links || [];
+      const isLinked = linkIds.some((linkId) => {
+        const link = this.graph?.links?.[linkId];
+        return Boolean(link && link.target_id === nextNode.node.id && link.target_slot === nextSlot);
+      });
+      if (!isLinked) {
+        errors.push(`Нужна связь: ${currentDef.title} → ${nextDef.title}`);
+      }
+    });
+
+    const linkEntries = this.graph.links ? Object.values(this.graph.links) : [];
+    linkEntries.forEach((link) => {
+      const sourceNode = this.graph.getNodeById(link.origin_id);
+      const targetNode = this.graph.getNodeById(link.target_id);
+      if (!sourceNode || !targetNode) return;
+      const sourceSlot = sourceNode.outputs?.[link.origin_slot];
+      const targetSlot = targetNode.inputs?.[link.target_slot];
+      if (!sourceSlot || !targetSlot) return;
+      if (sourceSlot.type && targetSlot.type && sourceSlot.type !== targetSlot.type) {
+        errors.push(`Неверное соединение: ${sourceNode.title} (${sourceSlot.name}) → ${targetNode.title} (${targetSlot.name})`);
+      }
+    });
+
+    this.validationErrors = [...new Set(errors)].slice(0, 12);
+    this.updateStatus();
+    this.markNodes();
+    this.onChange();
+    return this.validationErrors;
+  }
+
+  markNodes() {
+    this.nodes.forEach(({ node }) => {
+      const hasError = this.validationErrors.some((message) => message.includes(node.title) || message.includes(node.properties?.type));
+      node.color = hasError ? '#7f1d1d' : '#2f4c7c';
+      node.bgcolor = hasError ? '#3a1010' : '#1d2533';
+      node.setDirtyCanvas(true, true);
     });
   }
 
-  placeInitialNodes(types, startX = 40, startY = 40, gapX = 160, gapY = 90) {
-    types.forEach((type, i) => {
-      const col = i % 3;
-      const row = Math.floor(i / 3);
-      this.addNode(type, startX + col * gapX, startY + row * gapY);
-    });
+  updateStatus() {
+    const logEl = document.getElementById('system-log');
+    if (!logEl) return;
+
+    const alarm = document.getElementById('alarm-light');
+    if (this.validationErrors.length) {
+      alarm?.classList.remove('ok');
+      logEl.innerHTML = this.validationErrors
+        .slice(0, 5)
+        .map((message) => `<div class="editor-status-error">${message}</div>`)
+        .join('');
+    } else {
+      alarm?.classList.add('ok');
+      logEl.innerHTML = '<div class="editor-status-ok">Схема корректна. Соединения совпадают по типам.</div>';
+    }
   }
 }
