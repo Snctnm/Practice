@@ -1,15 +1,25 @@
+/*ОБЩИЕ НАСТРОЙКИ*/
 :root {
-    --bg-dark: #06080d;
-    --bg-panel: #0f141c;
-    --bg-panel-2: #161d29;
-    --border: #2d3748;
+    /* шрифты */
+    --main-font: 'JetBrains Mono', monospace; /* Для всей игры по умолчанию */
+    --accent-font: "Press Start 2P", sans-serif; /* Для заголовков и акцентов */
+    /* цвета для фонов */
+    --bg-dark: #090d16;
+    --bg-panel:#111823d8; /*цвет для всех менюшек, панелей (primary)*/
+    --bg-panel-2: #192333; /*цвет для шапок понелей, неактивных кнопок (secondary)*/
+    --border: #23324a;
+    /* цвета для градиентов*/
     --accent: #6ee7ff;
-    --accent-2: #4f46e5;
-    --accent-warning: #ffb454;
+    --accent-2: #1d7d8f;
+    /* цвета для предупреждений и аварий */
+    --accent-warning: #fcde9f;
     --accent-danger: #ff5d5d;
+    /* цвета для текста */
     --text-main: #e8eef7;
-    --text-muted: #8b95a8;
-    --shadow: rgba(0, 0, 0, 0.45);
+    --text-muted: #728299;
+    --text-title: #fcde9f; /*текст для заголовков*/
+    --shadow: rgba(4, 6, 10, 0.7);
+
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -20,10 +30,11 @@ html, body {
 }
 
 body {
-    font-family: 'Segoe UI', Roboto, sans-serif;
+    font-family: var(--main-font);
     background: #06080d;
     color: var(--text-main);
     overflow: hidden;
+   
 }
 
 .screen {
@@ -39,15 +50,20 @@ body {
 
 .btn,
 .btn-large {
-    border: 1px solid var(--border);
+    font-family: var(--accent-font);
+    font-size: 1.5rem;
+    border: 3px solid var(--border);
     border-radius: 12px;
     cursor: pointer;
     transition: 180ms ease;
     background: linear-gradient(180deg, var(--bg-panel-2), var(--bg-panel));
     color: var(--text-main);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.744);
+    
+    
 }
 
+/* наведение на кнопки */
 .btn:hover,
 .btn-large:hover {
     transform: translateY(-1px);
@@ -55,17 +71,19 @@ body {
     box-shadow: 0 0 0 1px rgba(110,231,255,0.15), 0 8px 24px rgba(0,0,0,0.24);
 }
 
+/*  */
 .btn-large {
-    padding: 16px 22px;
+    padding: 20px 32px;
+    height: 80px;
     font-size: 1rem;
     font-weight: 600;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.13em;
     text-transform: uppercase;
 }
 
 .btn-primary {
-    background: linear-gradient(180deg, #1d7d8f, #144b60);
-    color: #f5feff;
+    background: linear-gradient(180deg, var(--accent), #144b60);
+    color: #fff5f5;
     border-color: #2a7d90;
 }
 
