@@ -19,7 +19,7 @@
     text-align: center;
     padding: 40px 36px;
     background: var(--bg-panel);
-    border: 4px solid var(--accent);
+    border: 3px solid var(--accent);
     /* border-radius: 10px; */
     box-shadow: 20px 16px 50px -10px var(--accent);
 }
@@ -30,9 +30,10 @@
     font-family: "Press Start 2P", sans-serif;
     letter-spacing: 0.12em;
     text-transform: capitalize;
-    margin-bottom: 20px;
+    margin-bottom: 30px;
+    margin-top: 20px;
     color: #fcde9f;
-    text-shadow: 0 0 18px rgba(110, 231, 255, 0.249);
+    text-shadow: 5px 0 11px rgba(255, 250, 110, 0.537);
 }
 /*Надпись под пухососом*/
 .subtitle {
@@ -40,19 +41,37 @@
     font-size: 1.8rem;
     color: var(--text-main);
     margin-bottom: 28px;
-    letter-spacing: 0.01rem;
+    letter-spacing: 0.001rem;
     /* text-transform: ; */
 }
 
+/* сами кнопки обе */
 .menu-buttons {
     display: flex;
     flex-direction: column;
-    gap: 30px;
-    width: 240px;
-    height: 200px;
-    align-items: center;
-    margin: 0 auto;
+    gap: 20px;
+    width: 280px;
+    margin: 65px auto 0 auto;
+    
 }
+
+/* управление КАЖДОЙ кнопкой */
+.menu-buttons button{
+    display: flex;
+    width: 100%;
+    text-align: center;
+    align-items: center;
+    justify-content: space-between;
+    line-height: 1.2;
+}
+
+
+/* выравнивание стрелок в начать игру */
+.btn-primary span {
+    font-family: "Press Start 2P", sans-serif;
+    
+}
+
 
 .settings-panel {
     margin-top: 24px;
