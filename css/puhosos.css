@@ -10,10 +10,12 @@
     background-repeat: no-repeat;
 }
 
+/*Ширина панели выбора миссии*/
 .mission-screen-shell {
     width: min(1240px, 96vw);
 }
 
+/*Панель выбора миссиии*/
 .mission-screen-card {
     background: rgba(15, 20, 28, 0.94);
     border: 1px solid var(--border);
@@ -22,6 +24,7 @@
     box-shadow: 0 16px 40px var(--shadow);
 }
 
+/*Верхняя часть панели выбора миссии*/
 .mission-screen-header {
     display: flex;
     align-items: flex-start;
@@ -30,6 +33,7 @@
     margin-bottom: 16px;
 }
 
+/*Надпись "ВЫБОР МИССИИ" в верхней части панели выбора миссии*/
 .mission-screen-header h2 {
     margin: 0;
     color: var(--accent);
@@ -38,6 +42,7 @@
     font-size: 0.95rem;
 }
 
+/*Текст в верхней панели выбора миссии*/
 .mission-screen-subtitle {
     margin-top: 8px;
     color: var(--text-muted);
@@ -45,12 +50,14 @@
     line-height: 1.5;
 }
 
+/*Задник панели с точками выбора миссии*/
 .mission-layout {
     display: grid;
     grid-template-columns: 1.3fr 0.8fr;
     gap: 16px;
 }
 
+/*Панель с точками выбора миссии*/
 .mission-scene-panel {
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid var(--border);
@@ -58,6 +65,7 @@
     padding: 10px;
 }
 
+/*Перед панели с точками выбора миссии*/
 .mission-scene {
     position: relative;
     min-height: 500px;
@@ -70,19 +78,13 @@
     background-position: center;
 }
 
-.mission-scene::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at 20% 20%, rgba(110, 231, 255, 0.16), transparent 28%);
-    pointer-events: none;
-}
-
+/*Общие настройки точек на панеле выбора миссии*/
 .mission-markers {
     position: absolute;
     inset: 0;
 }
 
+/*Настройки точек на панеле выбора миссии*/
 .mission-marker {
     position: absolute;
     transform: translate(-50%, -50%);
@@ -96,6 +98,7 @@
     z-index: 3;
 }
 
+/*Настройки не выбранной точки на панеле выбора миссии*/
 .mission-marker .marker-dot {
     width: 22px;
     height: 22px;
@@ -107,6 +110,7 @@
     position: relative;
 }
 
+/*Настройки анимации не выбранной точки на панеле выбора миссии*/
 .mission-marker .marker-dot::before {
     content: '';
     position: absolute;
@@ -115,16 +119,19 @@
     border: 1px solid rgba(255, 93, 93, 0.35);
 }
 
+/*Настройки точки если она выбрана на панеле выбора миссии*/
 .mission-marker.active .marker-dot {
     background: linear-gradient(135deg, var(--accent), #1f8fb8);
     box-shadow: 0 0 0 6px rgba(110, 231, 255, 0.16), inset 0 0 0 3px rgba(255,255,255,0.24);
     animation: none;
 }
 
+/*Настройки анимации точки если она выбрана на панеле выбора миссии*/
 .mission-marker.active .marker-dot::before {
     border-color: rgba(110, 231, 255, 0.38);
 }
 
+/*Надписи миссий под точками на панеле выбора миссии*/
 .mission-marker-label {
     padding: 4px 8px;
     border-radius: 999px;
@@ -137,21 +144,24 @@
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
 }
 
+/*Панель информации о миссии*/
 .mission-info-panel {
     display: flex;
 }
 
+/*Окно информации о миссии */
 .mission-info-card {
     flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: px;
     padding: 18px;
     border-radius: 18px;
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid var(--border);
 }
 
+/*Панель "СЛОМАНО СЕЙЧАС" на панели информации о миссии*/
 .mission-info-badge {
     display: inline-flex;
     align-self: flex-start;
@@ -164,24 +174,28 @@
     text-transform: uppercase;
 }
 
+/*Надпись названия миссии сверху на панели информации о миссии*/
 .mission-title {
     margin: 0;
     font-size: 1.2rem;
     color: var(--accent);
 }
 
+/*Надпись под названием миссии на панели инфомации о миссии*/
 .mission-problem-summary {
     margin: 0;
     color: var(--text-main);
     line-height: 1.5;
 }
 
+/*Настройки проблем миссии*/
 .mission-problems {
     display: flex;
     flex-direction: column;
     gap: 8px;
 }
 
+/*Параметры проблем миссии на панеле информации о миссии*/
 .problem-chip {
     display: flex;
     align-items: center;
@@ -196,11 +210,13 @@
     cursor: pointer;
 }
 
+/*Настройки выбранной активной проблемы на панеле информации о миссии*/
 .problem-chip.active {
     border-color: var(--accent-danger);
     background: rgba(255, 93, 93, 0.11);
 }
 
+/*Настройки точек проблем миссии на панеле информации о миссии*/
 .problem-dot {
     width: 10px;
     height: 10px;
@@ -211,29 +227,34 @@
     flex-shrink: 0;
 }
 
+/*Настройки надписей внутри проблем миссии на панеле информации о миссии*/
 .problem-chip .problem-chip-text {
     display: flex;
     flex-direction: column;
     gap: 2px;
 }
 
+/*Надписи проблем миссии на панели информации о миссии*/
 .problem-chip-title {
     font-size: 0.92rem;
     font-weight: 600;
 }
 
+/*Надпись "Критично" внутри проблем миссии на панеле информации о миссии*/
 .problem-chip-desc {
     font-size: 0.8rem;
     color: var(--text-muted);
 }
 
+/*Настройки окна "КРАТКО" на панеле информации о миссии*/
 .mission-detail-box {
-    padding: 12px;
+    padding: 15px;
     border-radius: 12px;
     background: rgba(0, 0, 0, 0.22);
     border: 1px solid var(--border);
 }
 
+/*Настройки надписи "КРАТКО" на панеле информации о миссии*/
 .mission-detail-label {
     font-size: 0.72rem;
     letter-spacing: 0.16em;
@@ -242,27 +263,32 @@
     margin-bottom: 6px;
 }
 
+/*Панель КРАТКО на панеле информации о миссии*/
 .mission-problem-details {
     color: var(--text-main);
     line-height: 1.5;
 }
 
+/*Настройки кнопки "Открыть редактор"*/
 .mission-actions {
     display: flex;
     justify-content: flex-end;
     margin-top: auto;
 }
 
+/*Кнопка старта "Открыть редактор" миссии*/
 .mission-start-btn {
     min-width: 180px;
 }
 
+/*Пульсация точек выбора миссии*/
 @keyframes missionPulse {
     0%, 100% { box-shadow: 0 0 0 0 rgba(255, 93, 93, 0.45); }
     50% { box-shadow: 0 0 0 8px rgba(255, 93, 93, 0); }
 }
 
-@media (max-width: 980px) {
+/*Настройки изображения на выборе миссии*/
+@media (max-width: 98px) {
     .mission-layout {
         grid-template-columns: 1fr;
     }
