@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/main-menu.css">
     <link rel="stylesheet" href="css/puhosos.css">
+    <link rel="stylesheet" href="css/litegraph.css">
     <link rel="stylesheet" href="css/editor.css">
 </head>
 <body>
@@ -100,7 +101,7 @@
                 </div>
                 <div class="header-right">
                     <button id="btn-restart" class="btn btn-secondary">Заново</button>
-                    <button id="btn-run" class="btn btn-primary">Запуск</button>
+                    <button id="btn-run" class="btn btn-primary">Проверить</button>
                 </div>
             </header>
 
@@ -114,7 +115,7 @@
                     <div class="editor-body">
                         <div id="node-palette" class="node-palette"></div>
                         <div class="editor-canvas-wrap">
-                            <div id="editor-canvas" class="editor-canvas"></div>
+                            <canvas id="editor-canvas" class="editor-canvas"></canvas>
                             <svg id="connections-svg" class="connections-layer"></svg>
                         </div>
                     </div>
@@ -174,6 +175,7 @@
         </div>
     </section>
 
+    <script src="scripts/litegraph.js"></script>
     <script type="module" src="scripts/app.js"></script>
 </body>
 </html>
