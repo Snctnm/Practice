@@ -19,7 +19,10 @@
     text-align: center;
     padding: 40px 36px;
     background: var(--bg-panel);
-    border: 3px solid var(--accent);
+    border-top: 3px solid var(--bg-panel);
+    border-left: 3px solid var(--bg-panel);
+    border-right: 1.5px solid var(--accent);
+    border-bottom: 1.5px solid var(--accent);
     /* border-radius: 10px; */
     box-shadow: 20px 16px 50px -10px var(--accent);
 }
@@ -47,11 +50,10 @@
 }
 
 /*Общие настройки кнопок в главном меню*/
-/* сами кнопки обе */
 .menu-buttons {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 30px;
     width: 280px;
     margin: 65px auto 0 auto;
     
@@ -73,7 +75,6 @@
     font-family: "Press Start 2P", sans-serif;
     
 }
-
 
 /*Панель настроек*/
 .settings-panel {

@@ -48,6 +48,7 @@ body {
 .screen-active { display: flex; flex-direction: column; }
 .hidden { display: none !important; }
 
+/* кнопки */
 .btn,
 .btn-large {
     font-family: var(--accent-font);
@@ -58,7 +59,7 @@ body {
     transition: 180ms ease;
     background: linear-gradient(180deg, var(--bg-panel-2), var(--bg-panel));
     color: var(--text-main);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.744);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.744), 10px 8px 10px rgb(0, 0, 0);
     
     
 }
@@ -66,9 +67,10 @@ body {
 /* наведение на кнопки */
 .btn:hover,
 .btn-large:hover {
-    transform: translateY(-1px);
-    border-color: var(--accent);
-    box-shadow: 0 0 0 1px rgba(110,231,255,0.15), 0 8px 24px rgba(0,0,0,0.24);
+    /* transform: translateY(-5px); */
+    transform: scale(1.15);
+    /*transform: scale(0.85); */
+    box-shadow:10px 8px 24px var(--accent-2);
 }
 
 /*кнопки в главном меню  */
@@ -83,16 +85,16 @@ body {
 
 /* кнопка начать игру */
 .btn-primary {
-    background: linear-gradient(180deg, var(--accent), #144b60);
+    background: linear-gradient(180deg, var(--accent), var(--accent-2));
     color: #fff5f5;
-    border-color: #2a7d90;
+    border: 0px;
     padding-top: 25px;
     /* line-height: 1.3; */
 }
 
 /* кнопка настройки */
 .btn-secondary {
-    background: linear-gradient(180deg, #171d27, #3b61b5);
+    background-color: var(--bg-panel-2);
 }
 
 .btn-small {
