@@ -49,3 +49,61 @@ export function getNodeDef(type) {
 export function createNodeId() {
   return 'node_' + Math.random().toString(36).slice(2, 9);
 }
+
+export function NodeEncoder() {
+  this.addOutput("Сигнал", "text");
+  this.title = "Энкодер";
+  this.onExecute = function () {
+    this.setOutputData(0, 'encoder_signal');
+  }
+}
+
+export function NodeCurrentSensor() {
+  this.addInput("Сигнал", "text");
+  this.addOutput("Ошибка", "text");
+  this.title = "Датчик тока";
+  this.onExecute = function () {
+    var inp = this.getInputData(0);
+    if (inp != 'encoder_signal') throw "Датчик тока ожидал сигнал от энкодера, но не получил его, либо получил некорректный сигнал!"
+    this.setOutputData(0, 'current_sensor_fault');
+  }
+}
+
+export function NodeGyro() {
+  this.addOutput("Рыскание", "text");
+  this.title = "Гироскоп";
+  this.onExecute = function () {
+    this.setOutputData(0, 'gyro_yaw');
+  }
+}
+
+export function NodeAccel() {
+  this.addOutput("Ускорение", "text");
+  this.title = "Акселерометр";
+  this.onExecute = function () {
+    this.setOutputData(0, 'accel');
+  }
+}
+
+export function NodeThrustCalc() {
+  this.addInput("Ошибка", "text");
+  this.addInput("Рыскание", "text");
+  this.addOutput("Мощность", "text");
+  this.title = "Калькулятор тяги";
+  this.onExecute = function () {
+    var inp0 = this.getInputData(0);
+    if (inp0 != 'current_sensor_fault') throw "Калькулятор тяги ожидал уведомление об ошибке от датчика тока, но не получил его, либо получил некорректный сигнал!"
+    var inp1 = this.getInputData(1);
+    if (inp1 != 'gyro_yaw') throw "Калькулятор тяги ожидал значение рыскания от гироскопа, но не получил его, либо получил некорректный сигнал!"
+    this.setOutputData(0, 'thrust_calc_power');
+  }
+}
+
+export function NodePwmDriver() {
+  this.addInput("Мощность", "text");
+  this.title = "ШИМ контроллер";
+  this.onExecute = function () {
+    var inp0 = this.getInputData(0);
+    if (inp0 != 'thrust_calc_power') throw "ШИМ контроллер ожидал значение мощности от калькулятора тяги, но не получил его, либо получил некорректный сигнал!"
+  }
+}

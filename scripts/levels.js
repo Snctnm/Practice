@@ -59,9 +59,9 @@ export const LEVELS = [
       { id: 'battery', text: 'Термодатчик: перегрев', critical: true },
       { id: 'cooling', text: 'Охлаждение не отвечает', critical: false }
     ],
-    palette: ['encoder', 'current_sensor', 'gyro', 'accel', 'thrust_calc', 'pwm_driver'],
-    requiredChain: ['encoder', 'current_sensor', 'thrust_calc', 'pwm_driver'],
-    brokenNode: 'current_sensor',
+    palette: ['temp_sensor', 'day_night', 'heater', 'cooler', 'temp_balance', 'batt_controller'],
+    requiredChain: ['temp_sensor', 'day_night', 'heater', 'temp_balance', 'batt_controller'],
+    brokenNode: 'temp_sensor',
     animationSteps: ['Сканирование...', 'Стабилизация...', 'Питание нормализовано.']
   },
   {
@@ -75,9 +75,9 @@ export const LEVELS = [
       { id: 'antenna', text: 'Антенна: блокировка поворота', critical: true },
       { id: 'bus', text: 'Резервная шина не активирована', critical: false }
     ],
-    palette: ['motor_sensor', 'heat_ctrl', 'vib_ctrl', 'angle_encoder', 'focus_relay', 'laser_rangefinder', 'kinematic_calc', 'arm_driver'],
-    requiredChain: ['motor_sensor', 'heat_ctrl', 'angle_encoder', 'focus_relay', 'laser_rangefinder', 'kinematic_calc', 'arm_driver'],
-    brokenNode: 'motor_sensor',
+    palette: ['backup_bus', 'antenna_heat', 'wiggle', 'unlock_pulse', 'earth_point', 'test_signal'],
+    requiredChain: ['backup_bus', 'antenna_heat', 'wiggle', 'unlock_pulse', 'earth_point', 'test_signal'],
+    brokenNode: 'backup_bus',
     animationSteps: ['Поиск сигнала...', 'Переключение...', 'Связь восстановлена.']
   }
 ];
