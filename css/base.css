@@ -6,7 +6,7 @@
     /* цвета для фонов */
     --bg-dark: #090d16;
     --bg-panel:#111823d8; /*цвет для всех менюшек, панелей (primary)*/
-    --bg-panel-2: #192333; /*цвет для шапок понелей, неактивных кнопок (secondary)*/
+    --bg-panel-2: #192333; /*цвет для шапок панелей, неактивных кнопок (secondary)*/
     --border: #23324a;
     /* цвета для градиентов*/
     --accent: #6ee7ff;
@@ -18,6 +18,7 @@
     --text-main: #e8eef7;
     --text-muted: #728299;
     --text-title: #fcde9f; /*текст для заголовков*/
+    --text-title2: black;
     --shadow: rgba(4, 6, 10, 0.7);
 
 }
@@ -48,18 +49,28 @@ body {
 .screen-active { display: flex; flex-direction: column; }
 .hidden { display: none !important; }
 
+h2 {
+    font-family: "Press Start 2P", sans-serif;
+    color: var(--accent);
+    text-transform: capitalize;
+    letter-spacing: 0.16em;
+    font-size: 1.5rem;
+    text-shadow: 2px 0px 5px var(--accent-2);
+    text-align: center;
+}
+
 /* кнопки */
 .btn,
 .btn-large {
     font-family: var(--accent-font);
     font-size: 1.5rem;
-    border: 3px solid var(--border);
-    border-radius: 12px;
+    border: transparent;
     cursor: pointer;
     transition: 180ms ease;
     color: var(--text-main);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.744), 10px 8px 10px rgb(0, 0, 0);
-    
+    /* box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.744), 10px 8px 10px rgb(0, 0, 0); */
+     border-bottom: 1px solid var(--border);
+     
     
 }
 
@@ -68,8 +79,10 @@ body {
 .btn-large:hover {
     /* transform: translateY(-5px); */
     transform: scale(1.15);
-    /*transform: scale(0.85); */
-    box-shadow:10px 8px 24px var(--accent-2);
+    border-bottom: 1.5px solid var(--bg-panel);
+    color: var(--text-title);
+    letter-spacing: 0.3rem;
+    
 }
 
 /*кнопки в главном меню  */
@@ -95,6 +108,30 @@ body {
     align-items: center;
     justify-content: center;
     z-index: 100;
+}
+
+.btn-secondary {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 3px;
+    font-family: "Press Start 2P", sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 0.001em;
+    text-align: center;
+    align-items: center;
+    width: 180px;
+    height: 45px;
+    /* border-radius: 10px; */
+    cursor: pointer;
+    transition: 180ms ease;
+    text-transform: lowercase;
+    margin-left: 20px;
+    
+}
+
+.btn-secondary:hover {
+    transform: scale(1.15);
+    /* box-shadow:  inset 0 1px 0 rgba(255, 255, 255, 0.744), 10px 8px 10px rgb(0, 0, 0); */
 }
 
 .modal[hidden] { display: none; }

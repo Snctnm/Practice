@@ -8,7 +8,7 @@ const screens = {
 };
 
 const bgMusic = document.getElementById('bg-music');
-const menuButtons = document.querySelector('.menu-buttons');
+const menuButtons = document.getElementById('menu-panel');
 const settingsPanel = document.getElementById('settings-panel');
 const volumeSlider = document.getElementById('volume-slider');
 

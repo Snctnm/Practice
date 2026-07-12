@@ -8,7 +8,7 @@ let currentScreen = 'menu';
 let settings = { music: true, volume: 0.1 };
 
 const bgMusic = document.getElementById('bg-music');
-const menuButtons = document.querySelector('.menu-buttons');
+const menuPanel = document.getElementById('menu-panel');
 const settingsPanel = document.getElementById('settings-panel');
 const volumeSlider = document.getElementById('volume-slider');
 let musicPlaying = false;
@@ -46,8 +46,8 @@ function updateVolume(value) {
 }
 
 function openSettings() {
-    if (menuButtons) {
-        menuButtons.classList.add('hidden');
+    if (menuPanel) {
+        menuPanel.classList.add('hidden');
     }
     if (settingsPanel) {
         settingsPanel.classList.remove('hidden');
@@ -55,8 +55,8 @@ function openSettings() {
 }
 
 function closeSettings() {
-    if (menuButtons) {
-        menuButtons.classList.remove('hidden');
+    if (menuPanel) {
+        menuPanel.classList.remove('hidden');
     }
     if (settingsPanel) {
         settingsPanel.classList.add('hidden');

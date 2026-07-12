@@ -22,18 +22,21 @@
             <h1 class="game-title">Марсоход</h1>
             <p class="subtitle">Система отладки и восстановления бортовых систем</p>
 
-            <div class="menu-buttons">
-                <button id="btn-open-missions" class="btn-large btn-primary">
-                     <span>&lt;</span>
-                    <div>Начать<br>игру</div>
-                    <span>&gt;</span>
-                </button>
-                <button id="btn-settings" class="btn-large btn-secondary">Настройки</button>
+            <div id = "menu-panel" class = "main-panel">
+                <h2>Главное меню</h2>
+                <div class="menu-buttons">
+                    <button id="btn-open-missions" class="btn-large btn-primary">
+                        <span class = "arrow-left">&lt;</span>
+                        <div class = "btn-start-text">Начать<br>игру</div>
+                        <span class = "arrow-right">&gt;</span>
+                    </button>
+                    <button id="btn-settings" class="btn-large">Настройки</button>  <!-- убрала для настроек класс btn-secondary-->
+                </div>
             </div>
 
-            <div id="settings-panel" class="settings-panel hidden">
+            <div id="settings-panel" class="main-panel hidden">
                 <h2>Настройки</h2>
-                <div class="setting-item">
+                <div class="setting-item1" >
                     <label for="music-toggle" class = "label-music"> Музыка</label>
                     <button id="music-toggle" class="toggle-btn active">Вкл</button>
                 </div>
@@ -41,7 +44,9 @@
                     <label for="volume-slider" class = "label-volume">Громкость</label>
                     <input id="volume-slider" type="range" min="0" max="100" value="50">
                 </div>
-                <button id="btn-back-to-main-menu" class="btn-secondary">В меню</button>
+                <button id="btn-back-to-main-menu" class="btn-secondary">
+                    <span class = "arrow-left">&lt;</span><div class = "back">Назад</div>
+                </button>
             </div>
         </div>
     </section>
