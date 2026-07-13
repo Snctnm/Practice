@@ -5,7 +5,7 @@ export const LEVELS = [
     subtitle: 'Балансировка привода',
     problem: 'Одно из колёс вышло из строя, энергия не распределяется равномерно.',
     hint: 'Нужно отбалансировать мощность между левой и правой сторонами марсохода.',
-    position: { top: '85%', left: '22%' },
+    position: { top: '88%', left: '21%' },
     problems: [
       { id: 'wheel', text: 'Ток мотора колеса составляет ноль ', critical: true },
       { id: 'asymmetry', text: 'Асимметрия тяги увод вправо', critical: true }
@@ -38,7 +38,7 @@ export const LEVELS = [
     subtitle: 'Рука-манипулятор',
     problem: 'Рука-манипулятор потеряла связь из-за повреждённого кабеля.',
     hint: 'Переключитесь на резервный кабель и активируйте нагрев для разблокировки.',
-    position: { top: '48%', left: '82%' },
+    position: { top: '45%', left: '89%' },
     problems: [
       { id: 'cable', text: 'Основной кабель: обрыв', critical: true },
       { id: 'calib', text: 'Калибровка манипулятора сбита', critical: false }
@@ -54,7 +54,7 @@ export const LEVELS = [
     subtitle: 'Температурный контроль',
     problem: 'Температура аккумуляторов вышла за безопасный диапазон.',
     hint: 'Стабилизируйте температуру, чтобы стрелка осталась в зелёной зоне.',
-    position: { top: '45%', left: '35%' },
+    position: { top: '52%', left: '15%' },
     problems: [
       { id: 'battery', text: 'Термодатчик: перегрев', critical: true },
       { id: 'cooling', text: 'Охлаждение не отвечает', critical: false }
@@ -70,7 +70,7 @@ export const LEVELS = [
     subtitle: 'Резервная антенна',
     problem: 'Антенна застряла и не может навестись на Землю.',
     hint: 'Переключитесь на резервную шину и проведите калибровку наведения.',
-    position: { top: '67%', left: '48%' },
+    position: { top: '67%', left: '32%' },
     problems: [
       { id: 'antenna', text: 'Антенна: блокировка поворота', critical: true },
       { id: 'bus', text: 'Резервная шина не активирована', critical: false }
