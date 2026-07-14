@@ -18,19 +18,19 @@
 
         CANVAS_GRID_SIZE: 10,
 
-        NODE_TITLE_HEIGHT: 30,
-        NODE_TITLE_TEXT_Y: 20,
+        NODE_TITLE_HEIGHT: 40,
+        NODE_TITLE_TEXT_Y: 30,
         NODE_SLOT_HEIGHT: 20,
-        NODE_WIDGET_HEIGHT: 20,
-        NODE_WIDTH: 140,
+        NODE_WIDGET_HEIGHT: 30,
+        NODE_WIDTH: 250,
         NODE_MIN_WIDTH: 50,
         NODE_COLLAPSED_RADIUS: 10,
         NODE_COLLAPSED_WIDTH: 80,
         NODE_TITLE_COLOR: "#999",
         NODE_SELECTED_TITLE_COLOR: "#FFF",
-        NODE_TEXT_SIZE: 14,
+        NODE_TEXT_SIZE: 26,
         NODE_TEXT_COLOR: "#AAA",
-        NODE_SUBTEXT_SIZE: 12,
+        NODE_SUBTEXT_SIZE: 20,
         NODE_DEFAULT_COLOR: "#333",
         NODE_DEFAULT_BGCOLOR: "#353535",
         NODE_DEFAULT_BOXCOLOR: "#666",
@@ -5370,12 +5370,12 @@ LGraphNode.prototype.executeAction = function(action)
 		this.read_only = false; //if set to true users cannot modify the graph
         this.render_only_selected = true;
         this.live_mode = false;
-        this.show_info = true;
-        this.allow_dragcanvas = true;
+        this.show_info = false;
+        this.allow_dragcanvas = false;
         this.allow_dragnodes = true;
         this.allow_interaction = true; //allow to control widgets, buttons, collapse, etc
         this.multi_select = false; //allow selecting multi nodes without pressing extra keys
-        this.allow_searchbox = true;
+        this.allow_searchbox = false;
         this.allow_reconnect_links = true; //allows to change a connection with having to redo it again
 		this.align_to_grid = false; //snap to grid
 
@@ -5395,7 +5395,7 @@ LGraphNode.prototype.executeAction = function(action)
         this.render_collapsed_slots = true;
         this.render_execution_order = false;
         this.render_title_colored = true;
-		this.render_link_tooltip = true;
+		this.render_link_tooltip = false;
 
         this.links_render_mode = LiteGraph.SPLINE_LINK;
 
@@ -11292,6 +11292,7 @@ LGraphNode.prototype.executeAction = function(action)
 
     // TODO refactor :: this is used fot title but not for properties!
     LGraphCanvas.onShowPropertyEditor = function(item, options, e, menu, node) {
+        return;
         var input_html = "";
         var property = item.property || "title";
         var value = node[property];
@@ -11387,6 +11388,7 @@ LGraphNode.prototype.executeAction = function(action)
 
     // refactor: there are different dialogs, some uses createDialog some dont
     LGraphCanvas.prototype.prompt = function(title, value, callback, event, multiline) {
+        return;
         var that = this;
         var input_html = "";
         title = title || "";
@@ -11508,6 +11510,7 @@ LGraphNode.prototype.executeAction = function(action)
 
     LGraphCanvas.search_limit = -1;
     LGraphCanvas.prototype.showSearchBox = function(event, options) {
+        return;
         // proposed defaults
         var def_options = { slot_from: null
                         ,node_from: null
@@ -12209,6 +12212,7 @@ LGraphNode.prototype.executeAction = function(action)
 
     // TODO refactor, theer are different dialog, some uses createDialog, some dont
     LGraphCanvas.prototype.createDialog = function(html, options) {
+        return;
         var def_options = { checkForInput: false, closeOnLeave: true, closeOnLeave_checkModified: true };
         options = Object.assign(def_options, options || {});
 
@@ -13848,6 +13852,7 @@ LGraphNode.prototype.executeAction = function(action)
     }
 
     ContextMenu.prototype.addItem = function(name, value, options) {
+        return;
         var that = this;
         options = options || {};
 

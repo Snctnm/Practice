@@ -130,10 +130,13 @@ function initEditor() {
   const canvas = document.getElementById('editor-canvas');
   const svg = document.getElementById('connections-svg');
   const palette = document.getElementById('node-palette');
-  if (!canvas || !svg || !palette) return;
+  const log = document.getElementById('system-log');
 
-  editor = new NodeEditor(canvas, svg, palette, () => {});
+  if (!canvas || !svg || !palette || !log) return;
+
+  editor = new NodeEditor(canvas, svg, palette, log, [showScreen, 'missions']);
   editor.initEvents();
+  window.addEventListener('resize', () => {editor.resize()})
 
   const loadLevel = (index) => {
     const level = LEVELS[index];
@@ -159,28 +162,19 @@ function initEditor() {
     currentLevelIndex = Math.min(LEVELS.length - 1, currentLevelIndex + 1);
     loadLevel(currentLevelIndex);
   });
-
-  loadLevel(0);
 }
 
 const runButton = document.getElementById('btn-run');
 const restartButton = document.getElementById('btn-restart');
 
 runButton?.addEventListener('click', () => {
-  if (!editor) {
-    console.warn('Editor not initialized before validateGraph');
-    initEditor();
-  }
-  editor?.validateGraph();
+  if (!editor) initEditor();
+  editor?.runCheck();
 });
 
 restartButton?.addEventListener('click', () => {
-  if (!editor) {
-    console.warn('Editor not initialized before restart');
-    initEditor();
-  }
-  loadLevel(currentLevelIndex);
-  editor?.refresh();
+  if (!editor) initEditor();
+  editor?.restart();
 });
 
 document.getElementById('btn-open-missions')?.addEventListener('click', () => {
