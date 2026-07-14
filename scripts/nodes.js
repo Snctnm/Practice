@@ -1,6 +1,7 @@
 function NodeEncoder() {
   this.addOutput("Сигнал энкодера", "text");
   this.title = "Энкодер";
+  this.resizable = false;
   this.onExecute = function () {
     this.setOutputData(0, 'encoder_signal');
   }
@@ -10,6 +11,7 @@ function NodeCurrentSensor() {
   this.addInput("Сигнал энкодера", "text");
   this.addOutput("Ошибка тока", "text");
   this.title = "Датчик тока";
+  this.resizable = false;
   this.onExecute = function () {
     var inp = this.getInputData(0);
     if (inp != 'encoder_signal') throw "Датчик тока ожидал сигнал от энкодера, но не получил его, либо получил некорректный сигнал!"
@@ -20,6 +22,7 @@ function NodeCurrentSensor() {
 function NodeGyro() {
   this.addOutput("Рыскание", "text");
   this.title = "Гироскоп";
+  this.resizable = false;
   this.onExecute = function () {
     this.setOutputData(0, 'gyro_yaw');
   }
@@ -28,6 +31,7 @@ function NodeGyro() {
 function NodeAccel() {
   this.addOutput("Ускорение", "text");
   this.title = "Акселерометр";
+  this.resizable = false;
   this.onExecute = function () {
     this.setOutputData(0, 'accel');
   }
@@ -38,6 +42,7 @@ function NodeThrustCalc() {
   this.addInput("Рыскание", "text");
   this.addOutput("Мощность", "text");
   this.title = "Калькулятор тяги";
+  this.resizable = false;
   this.onExecute = function () {
     var inp0 = this.getInputData(0);
     if (inp0 != 'current_sensor_fault') throw "Калькулятор тяги ожидал уведомление об ошибке от датчика тока, но не получил его, либо получил некорректный сигнал!"
@@ -51,6 +56,7 @@ function NodePwmDriver() {
   this.addInput("Мощность", "text");
   this.title = "ШИМ контроллер";
   this.size = [280, 25]
+  this.resizable = false;
   this.onExecute = function () {
     var inp0 = this.getInputData(0);
     if (inp0 != 'thrust_calc_power') throw "ШИМ контроллер ожидал значение мощности от калькулятора тяги, но не получил его, либо получил некорректный сигнал!";
@@ -63,6 +69,7 @@ function NodePwmDriver() {
 function NodeMotorSensor() {
   this.addOutput("Статус мотора", "text");
   this.title = "Датчик мотора";
+  this.resizable = false;
   this.onExecute = function () {
     this.setOutputData(0, 'motor_sensor_status');
   }
@@ -72,6 +79,7 @@ function NodeHeatController() {
   this.addInput("Статус мотора", "text");
   this.addOutput("Нагрев мотора", "text");
   this.title = "Контроллер нагрева";
+  this.resizable = false;
   this.onExecute = function () {
     var inp0 = this.getInputData(0);
     if (inp0 != 'motor_sensor_status') throw "Контроллер нагрева ожидал статус от датчика мотора, но не получил его, либо получил некорректный сигнал!"
@@ -83,6 +91,7 @@ function NodeVibCtrl() {
   this.addInput("Статус мотора", "text");
   this.addOutput("Вибрация мотора", "text");
   this.title = "Контроллер вибрации";
+  this.resizable = false;
   this.onExecute = function () {
     var inp0 = this.getInputData(0);
     if (inp0 != 'motor_sensor_status') throw "Контроллер вибрации ожидал статус от датчика мотора, но не получил его, либо получил некорректный сигнал!"
@@ -94,6 +103,7 @@ function NodeAngleEncoder() {
   this.addInput("Вибрация мотора", "text");
   this.addInput("Нагрев мотора", "text");
   this.title = "Энкодер угла руки";
+  this.resizable = false;
   this.addOutput("Угол руки", "text");
   this.onExecute = function () {
     var inp0 = this.getInputData(0);
@@ -108,6 +118,7 @@ function NodeFocusRelay() {
   this.addInput("Угол", "text");
   this.addOutput("Переключение", "text");
   this.title = "Реле фокуса";
+  this.resizable = false;
   this.onExecute = function () {
     var inp0 = this.getInputData(0);
     if (inp0 != 'angle_encoder_angle') throw "Реле фокуса ожидало значение угла от энкодера угла, но не получило его, либо получило некорректный сигнал!"
@@ -119,6 +130,7 @@ function NodeLaserRangefinder() {
   this.addInput("Переключение", "text");
   this.addOutput("Дистанция", "text");
   this.title = "Лазерный дальномер";
+  this.resizable = false;
   this.onExecute = function () {
     var inp0 = this.getInputData(0);
     if (inp0 != 'focus_relay_switch') throw "Лазерный дальномер ожидал сигнал переключения от реле фокуса, но не получил его, либо получил некорректный сигнал!"
@@ -130,6 +142,7 @@ function NodeKinematicCalc() {
   this.addInput("Дистанция", "text");
   this.addOutput("Рассчитанный угол", "text");
   this.title = "Кинематический калькулятор";
+  this.resizable = false;
   this.onExecute = function () {
     var inp0 = this.getInputData(0);
     if (inp0 != 'laser_rangefinder_distance') throw "Кинематический калькулятор ожидал значение дистанции от лазерного дальномера, но не получил его, либо получил некорректный сигнал!"
@@ -140,6 +153,7 @@ function NodeKinematicCalc() {
 function NodeArmDriver() {
   this.addInput("Рассчитанный угол", "text");
   this.title = "Мотор руки";
+  this.resizable = false;
   this.onExecute = function () {
     var inp0 = this.getInputData(0);
     if (inp0 != 'kinematic_calc_angles') throw "Мотор руки ожидал значение рассчитанного угла от кинематического калькулятора, но не получил его, либо получил некорректный сигнал!";
@@ -153,6 +167,7 @@ function NodeCableSwitch() {
   this.addOutput("Резервный канал", "text");
   this.title = "Резервный кабель";
   this.size = [300, 25]
+  this.resizable = false;
   this.onExecute = function () {
     this.setOutputData(0, 'cable_switch_reserv_channel');
   }
@@ -162,6 +177,7 @@ function NodeTurretHeat() {
   this.addInput("Резервный канал", "text");
   this.addOutput("Нагрев бура", "text");
   this.title = "Сенсор нагрева бура";
+  this.resizable = false;
   this.onExecute = function () {
     var inp0 = this.getInputData(0);
     if (inp0 != 'cable_switch_reserv_channel') throw "Сенсор нагрева бура ожидал резервный канал от резервного кабеля, но не получил его, либо получил некорректный сигнал!"
@@ -173,6 +189,7 @@ function NodeDrillVib() {
   this.addInput("Резервный канал", "text");
   this.addOutput("Вибрация бура", "text");
   this.title = "Сенсор вибрации бура";
+  this.resizable = false;
   this.onExecute = function () {
     var inp0 = this.getInputData(0);
     if (inp0 != 'cable_switch_reserv_channel') throw "Сенсор вибрации бура ожидал резервный канал от резервного кабеля, но не получил его, либо получил некорректный сигнал!"
@@ -184,6 +201,7 @@ function NodePowerPulse() {
   this.addInput("Резервный канал", "text");
   this.addOutput("Пульсация мощности", "text");
   this.title = "Сенсор пульсации мощности";
+  this.resizable = false;
   this.onExecute = function () {
     var inp0 = this.getInputData(0);
     if (inp0 != 'cable_switch_reserv_channel') throw "Сенсор пульсации мощности ожидал резервный канал от резервного кабеля, но не получил его, либо получил некорректный сигнал!"
@@ -197,6 +215,7 @@ function NodeDrillCalib() {
   this.addInput("Пульсация мощности", "text");
   this.addOutput("Калиброванный сигнал", "text");
   this.title = "Калибратор бура";
+  this.resizable = false;
   this.onExecute = function () {
     var inp0 = this.getInputData(0);
     if (inp0 != 'turret_heat_heat') throw "Калибратор бура ожидал знаечение нагрева от сенсора нагрева бура, но не получил его, либо получил некорректный сигнал!"
@@ -211,6 +230,7 @@ function NodeDrillCalib() {
 function NodeDrill() {
   this.addInput("Калиброванный сигнал", "text");
   this.title = "Бур";
+  this.resizable = false;
   this.onExecute = function () {
     var inp0 = this.getInputData(0);
     if (inp0 != 'drill_calib_calibration') throw "Бур ожидал калиброванный сигнал от калибратора, но не получил его, либо получил некорректный сигнал!";
@@ -223,6 +243,7 @@ function NodeTempSensor() {
   this.addOutput("Температура", "text");
   this.title = "Датчик температуры";
   this.size = [350, 25]
+  this.resizable = false;
   this.onExecute = function () {
     this.setOutputData(0, 'temp_sensor_temperature');
   }
@@ -232,6 +253,7 @@ function NodeDayNightSensor() {
   this.addOutput("Время суток", "text");
   this.title = "Датчик времени суток";
   this.size = [350, 25]
+  this.resizable = false;
   this.onExecute = function () {
     this.setOutputData(0, 'day_night_sensor_state');
   }
@@ -241,6 +263,7 @@ function NodeHeater() {
   this.addInput("Температура", "text");
   this.addOutput("Нагрев", "text");
   this.title = "Нагреватель";
+  this.resizable = false;
   this.onExecute = function () {
     var inp0 = this.getInputData(0);
     if (inp0 != 'temp_sensor_temperature') throw "Нагреватель ожидал значение температуры от датчика температуры, но не получил его, либо получил некорректный сигнал!"
@@ -251,6 +274,7 @@ function NodeCooler() {
   this.addInput("Температура", "text");
   this.addOutput("Охлаждение", "text");
   this.title = "Охладитель";
+  this.resizable = false;
   this.onExecute = function () {
     var inp0 = this.getInputData(0);
     if (inp0 != 'temp_sensor_temperature') throw "Охладитель ожидал значение температуры от датчика температуры, но не получил его, либо получил некорректный сигнал!"
@@ -265,6 +289,7 @@ function NodeTempBalancer() {
   this.addInput("Охлаждение", "text");
   this.addOutput("Сбалансированная температура", "text");
   this.title = "Балансировщик температуры";
+  this.resizable = false;
   this.onExecute = function () {
     var inp0 = this.getInputData(0);
     if (inp0 != 'temp_sensor_temperature') throw "Балансировщик температуры ожидал значение температуры от датчика температуры, но не получил его, либо получил некорректный сигнал!"
@@ -281,6 +306,7 @@ function NodeTempBalancer() {
 function NodeBatteryController() {
   this.addInput("Сбалансированная температура", "text");
   this.title = "Контроллер батарей";
+  this.resizable = false;
   this.onExecute = function () {
     var inp0 = this.getInputData(0);
     if (inp0 != 'temp_balancer_balanced') throw "Контроллер батарей ожидал сбалансированную температуру от балансировщика температур, но не получил её, либо получил некорректный сигнал!";
@@ -294,6 +320,7 @@ function NodeBackupBus() {
   this.addOutput("Питание", "text");
   this.title = "Шина резервного питания";
   this.size = [375, 25]
+  this.resizable = false;
   this.onExecute = function () {
     this.setOutputData(0, 'backup_bus_power');
   }
@@ -303,6 +330,7 @@ function NodeAntennaHeater() {
   this.addInput("Питание", "text");
   this.addOutput("Обогрев антенны", "text");
   this.title = "Обогреватель антенны";
+  this.resizable = false;
   this.onExecute = function () {
     var inp0 = this.getInputData(0);
     if (inp0 != 'backup_bus_power') throw "Обогреватель антенны ожидал питание от шины резервного питания, но не получил его, либо получил некорректный сигнал!"
@@ -314,6 +342,7 @@ function NodeAntennaWiggler() { // Звучит смешно
   this.addInput("Питание", "text");
   this.addOutput("Расшатывание антенны", "text");
   this.title = "Расшатыватель антенны";
+  this.resizable = false;
   this.onExecute = function () {
     var inp0 = this.getInputData(0);
     if (inp0 != 'backup_bus_power') throw "Расшатыватель антенны ожидал питание от шины резервного питания, но не получил его, либо получил некорректный сигнал!"
@@ -327,6 +356,7 @@ function NodeAntennaUnlocker() {
   this.addInput("Питание", "text");
   this.addOutput("Разблокировка антенны", "text");
   this.title = "Разблокировка антенны";
+  this.resizable = false;
   this.onExecute = function () {
     var inp0 = this.getInputData(0);
     if (inp0 != 'antenna_heater_heat') throw "Элемент разблокировки антенны ожидал обогрев от обогревателя антенны, но не получил его, либо получил некорректный сигнал!"
@@ -342,6 +372,7 @@ function NodeEarthPointer() {
   this.addInput("Разблокировка антенны", "text");
   this.addOutput("Корректная наводка", "text");
   this.title = "Наведение на Землю";
+  this.resizable = false;
   this.onExecute = function () {
     var inp0 = this.getInputData(0);
     if (inp0 != 'antenna_unlocker_unlocked') throw "Элемент наведения на Землю ожидал разблокировку от элемента разблокировки антенны, но не получил его, либо получил некорректный сигнал!"
@@ -352,6 +383,7 @@ function NodeEarthPointer() {
 function NodeTestSignal() {
   this.addInput("Корректная наводка", "text");
   this.title = "Тестовый сигнал";
+  this.resizable = false;
   this.onExecute = function () {
     var inp0 = this.getInputData(0);
     if (inp0 != 'earth_pointer_pointed') throw "Элемент тестового сигнала ожидал корректную наводку от элемента наведения на Землю, но не получил его, либо получил некорректный сигнал!";

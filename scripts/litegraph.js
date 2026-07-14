@@ -5370,12 +5370,12 @@ LGraphNode.prototype.executeAction = function(action)
 		this.read_only = false; //if set to true users cannot modify the graph
         this.render_only_selected = true;
         this.live_mode = false;
-        this.show_info = true;
-        this.allow_dragcanvas = true;
+        this.show_info = false;
+        this.allow_dragcanvas = false;
         this.allow_dragnodes = true;
         this.allow_interaction = true; //allow to control widgets, buttons, collapse, etc
         this.multi_select = false; //allow selecting multi nodes without pressing extra keys
-        this.allow_searchbox = true;
+        this.allow_searchbox = false;
         this.allow_reconnect_links = true; //allows to change a connection with having to redo it again
 		this.align_to_grid = false; //snap to grid
 
@@ -5395,7 +5395,7 @@ LGraphNode.prototype.executeAction = function(action)
         this.render_collapsed_slots = true;
         this.render_execution_order = false;
         this.render_title_colored = true;
-		this.render_link_tooltip = true;
+		this.render_link_tooltip = false;
 
         this.links_render_mode = LiteGraph.SPLINE_LINK;
 
