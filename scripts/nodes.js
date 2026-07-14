@@ -53,8 +53,8 @@ function NodePwmDriver() {
   this.size = [280, 25]
   this.onExecute = function () {
     var inp0 = this.getInputData(0);
-    if (inp0 != 'thrust_calc_power') throw "ШИМ контроллер ожидал значение мощности от калькулятора тяги, но не получил его, либо получил некорректный сигнал!"
-    return "Pwm driver success!";
+    if (inp0 != 'thrust_calc_power') throw "ШИМ контроллер ожидал значение мощности от калькулятора тяги, но не получил его, либо получил некорректный сигнал!";
+    throw "Pwm driver success";
   }
 }
 
@@ -142,8 +142,8 @@ function NodeArmDriver() {
   this.title = "Мотор руки";
   this.onExecute = function () {
     var inp0 = this.getInputData(0);
-    if (inp0 != 'kinematic_calc_angles') throw "Мотор руки ожидал значение рассчитанного угла от кинематического калькулятора, но не получил его, либо получил некорректный сигнал!"
-    return "Ard driver success!";
+    if (inp0 != 'kinematic_calc_angles') throw "Мотор руки ожидал значение рассчитанного угла от кинематического калькулятора, но не получил его, либо получил некорректный сигнал!";
+    throw "Ard driver success";
   }
 }
 
@@ -213,8 +213,8 @@ function NodeDrill() {
   this.title = "Бур";
   this.onExecute = function () {
     var inp0 = this.getInputData(0);
-    if (inp0 != 'drill_calib_calibration') throw "Бур ожидал калиброванный сигнал от калибратора, но не получил его, либо получил некорректный сигнал!"
-    return "Drill success";
+    if (inp0 != 'drill_calib_calibration') throw "Бур ожидал калиброванный сигнал от калибратора, но не получил его, либо получил некорректный сигнал!";
+    throw "Drill success";
   }
 }
 
@@ -283,8 +283,8 @@ function NodeBatteryController() {
   this.title = "Контроллер батарей";
   this.onExecute = function () {
     var inp0 = this.getInputData(0);
-    if (inp0 != 'temp_balancer_balanced') throw "Контроллер батарей ожидал сбалансированную температуру от балансировщика температур, но не получил её, либо получил некорректный сигнал!"
-    return "Battery controller success"
+    if (inp0 != 'temp_balancer_balanced') throw "Контроллер батарей ожидал сбалансированную температуру от балансировщика температур, но не получил её, либо получил некорректный сигнал!";
+    throw "Battery controller success"
   }
 }
 
@@ -354,8 +354,8 @@ function NodeTestSignal() {
   this.title = "Тестовый сигнал";
   this.onExecute = function () {
     var inp0 = this.getInputData(0);
-    if (inp0 != 'earth_pointer_pointed') throw "Элемент тестового сигнала ожидал корректную наводку от элемента наведения на Землю, но не получил его, либо получил некорректный сигнал!"
-    return "Test signal success"
+    if (inp0 != 'earth_pointer_pointed') throw "Элемент тестового сигнала ожидал корректную наводку от элемента наведения на Землю, но не получил его, либо получил некорректный сигнал!";
+    throw "Test signal success"
   }
 }
 

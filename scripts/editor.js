@@ -11,15 +11,21 @@ function drop(ev) {
 }
 
 export class NodeEditor {
-  constructor(canvas, svg, palette) {
+  constructor(canvas, svg, palette, log, successCallback) {
     this.canvas = canvas;
     this.svg = svg;
     this.palette = palette;
+    this.log = log;
+    this.successCallback = successCallback;
 
     this.graph = new LiteGraph.LGraph();
     this.graph_canvas = new LiteGraph.LGraphCanvas( canvas, this.graph );
 
     this.level = null;
+
+
+    this.progressFill = document.getElementById('progress-fill')
+    this.progressText = document.getElementById('progress-text')
 
     
     for (let i = 0; i < NODES.length; i++) { // Регистрируем кастомные ноды
@@ -42,6 +48,7 @@ export class NodeEditor {
 
     let palette_items = '';
 
+    // генерируем палитру нод которые можно перетащить
     getLevelNodes(this.level.id).forEach(element => {
       palette_items += `<div class="palette-item" draggable="true" id="${element.id}" ondragstart="event.dataTransfer.setData('Text/html', event.target.id)"><div class="p-icon">${element.title}</div>`
       if (element.inputs.length > 0) {
@@ -71,7 +78,7 @@ export class NodeEditor {
     this.level = level;
     this.createNodes();
     
-    setTimeout(
+    setTimeout( // Чтобы успело отрисоваться и рассчитать размеры
       () =>  {this.resize()},
       1
     )
@@ -84,18 +91,61 @@ export class NodeEditor {
   runCheck() {
     try {
       this.graph.runStep();
-      console.log('Success!')
+      this.progressFill.style.width = `33.3%`
+      this.progressText.textContent = `33.3% `+ LEVELS[this.level.id-1].animationSteps[0]
+      this.log.innerHTML = `Отсутствует выходная нода "${LEVELS[this.level.id-1].endNode}"!`
     } catch (error) {
-      console.log(error)
+      if (error.includes('success')) {
+        if (error == LEVELS[this.level.id-1].editorSuccessMessage) {
+          this.progressAnimate()
+          console.log('Success!')
+        } else {
+          this.progressFill.style.width = `33.3%`
+          this.progressText.textContent = `33.3% `+ LEVELS[this.level.id-1].animationSteps[0]
+          this.log.innerHTML = `Отсутствует выходная нода "${LEVELS[this.level.id-1].endNode}"!`
+        }
+      } else {
+        this.progressFill.style.width = `33.3%`
+        this.progressText.textContent = `33.3% `+ LEVELS[this.level.id-1].animationSteps[0]
+        this.log.innerHTML = error
+      }
     }
     
   }
 
   restart() {
     this.graph.clear();
+    this.progressFill.style.width = `0%`
+    this.progressText.textContent = `0%`
+    this.log.innerHTML = ''
   }
 
   refresh() {
     this.graph.clear();
+    this.progressFill.style.width = `0%`
+    this.progressText.textContent = `0%`
+    this.log.innerHTML = ''
+  }
+
+  progressAnimate() {
+    this.progressFill.style.width = `0%`
+    this.progressText.textContent = `0%`
+    this.log.innerHTML = ''
+    this.progressFill.style.width = `33.3%`
+    this.progressText.textContent = `33.3% `+ LEVELS[this.level.id-1].animationSteps[0]
+    setTimeout(() => {
+      this.progressFill.style.width = `66.7%`
+      this.progressText.textContent = `66.7% `+ LEVELS[this.level.id-1].animationSteps[1]
+    }, 1500)
+    setTimeout(() => {
+      this.progressFill.style.width = `100%`
+      this.progressText.textContent = `100% `+ LEVELS[this.level.id-1].animationSteps[2]
+    }, 3000)
+    setTimeout(
+      () => {
+        this.successCallback[0](this.successCallback[1])
+      }, 4500
+    )
+    
   }
 }

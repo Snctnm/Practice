@@ -130,9 +130,11 @@ function initEditor() {
   const canvas = document.getElementById('editor-canvas');
   const svg = document.getElementById('connections-svg');
   const palette = document.getElementById('node-palette');
-  if (!canvas || !svg || !palette) return;
+  const log = document.getElementById('system-log');
 
-  editor = new NodeEditor(canvas, svg, palette, () => {});
+  if (!canvas || !svg || !palette || !log) return;
+
+  editor = new NodeEditor(canvas, svg, palette, log, [showScreen, 'missions']);
   editor.initEvents();
   window.addEventListener('resize', () => {editor.resize()})
 

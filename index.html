@@ -127,11 +127,8 @@
                         <h2>Состояние системы</h2>
                     </div>
                     <div class="status-content">
-                        <div class="rover-viewport">
-                            <canvas id="rover-canvas"></canvas>
-                        </div>
                         <div id="system-grid" class="system-grid"></div>
-                        <div>
+                        <div id="progress-container">
                             <label>Прогресс</label>
                             <div class="progress-bar">
                                 <div id="progress-fill" class="progress-fill"></div>
@@ -145,14 +142,6 @@
                         <div>
                             <label>Лог</label>
                             <div id="system-log" class="system-log"></div>
-                        </div>
-                        <div id="feedback-block" class="feedback-block" hidden>
-                            <div id="feedback-icon" class="feedback-icon">✓</div>
-                            <div id="feedback-text" class="feedback-text"></div>
-                        </div>
-                        <div class="level-nav">
-                            <button id="btn-prev-level" class="btn btn-secondary btn-small">←</button>
-                            <button id="btn-next-level" class="btn btn-secondary btn-small">→</button>
                         </div>
                     </div>
                 </aside>

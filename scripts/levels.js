@@ -13,7 +13,9 @@ export const LEVELS = [
     palette: ['encoder', 'current_sensor', 'gyro', 'accel', 'thrust_calc', 'pwm_driver'],
     requiredChain: ['encoder', 'current_sensor', 'thrust_calc', 'pwm_driver'],
     brokenNode: 'current_sensor',
-    animationSteps: ['Диагностика...', 'Балансировка...', 'Восстановлено.']
+    animationSteps: ['Диагностика...', 'Балансировка...', 'Восстановлено.'],
+    editorSuccessMessage: "Pwm driver success",
+    endNode: "ШИМ контроллер"
   },
 
   {
@@ -30,7 +32,9 @@ export const LEVELS = [
     palette: ['motor_sensor', 'heat_ctrl', 'vib_ctrl', 'angle_encoder', 'focus_relay', 'laser_rangefinder', 'kinematic_calc', 'arm_driver'],
     requiredChain: ['motor_sensor', 'heat_ctrl', 'angle_encoder', 'focus_relay', 'laser_rangefinder', 'kinematic_calc', 'arm_driver'],
     brokenNode: 'motor_sensor',
-    animationSteps: ['Диагностика...', 'Открытие крышки...', 'Фокус восстановлен.']
+    animationSteps: ['Диагностика...', 'Открытие крышки...', 'Фокус восстановлен.'],
+    editorSuccessMessage: "Arm driver success",
+    endNode: "Мотор руки"
   },
   {
     id: 3,
@@ -46,7 +50,9 @@ export const LEVELS = [
     palette: ['cable_switch', 'turret_heat', 'drill_vib', 'power_pulse', 'drill_calib', 'drill_start'],
     requiredChain: ['cable_switch', 'turret_heat', 'drill_vib', 'power_pulse', 'drill_calib', 'drill_start'],
     brokenNode: 'cable_switch',
-    animationSteps: ['Переключение...', 'Разогрев...', 'Манипулятор готов.']
+    animationSteps: ['Переключение...', 'Разогрев...', 'Манипулятор готов.'],
+    editorSuccessMessage: "Drill success",
+    endNode: "Бур"
   },
   {
     id: 4,
@@ -62,7 +68,9 @@ export const LEVELS = [
     palette: ['temp_sensor', 'day_night', 'heater', 'cooler', 'temp_balance', 'batt_controller'],
     requiredChain: ['temp_sensor', 'day_night', 'heater', 'temp_balance', 'batt_controller'],
     brokenNode: 'temp_sensor',
-    animationSteps: ['Сканирование...', 'Стабилизация...', 'Питание нормализовано.']
+    animationSteps: ['Сканирование...', 'Стабилизация...', 'Питание нормализовано.'],
+    editorSuccessMessage: "Battery controller success",
+    endNode: "Контроллер батарей"
   },
   {
     id: 5,
@@ -78,6 +86,8 @@ export const LEVELS = [
     palette: ['backup_bus', 'antenna_heat', 'wiggle', 'unlock_pulse', 'earth_point', 'test_signal'],
     requiredChain: ['backup_bus', 'antenna_heat', 'wiggle', 'unlock_pulse', 'earth_point', 'test_signal'],
     brokenNode: 'backup_bus',
-    animationSteps: ['Поиск сигнала...', 'Переключение...', 'Связь восстановлена.']
+    animationSteps: ['Поиск сигнала...', 'Переключение...', 'Связь восстановлена.'],
+    editorSuccessMessage: "Test signal success",
+    endNode: "Тестовый сигнал"
   }
 ];
