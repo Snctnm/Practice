@@ -25,7 +25,7 @@
             <div id = "menu-panel" class = "main-panel">
                 <h2>Главное меню</h2>
                 <div class="menu-buttons">
-                    <button id="btn-open-missions" class="btn-large btn-primary">
+                    <button id="btn-open-missions" class="btn-large btn-primary btn-start">
                         <span class = "arrow-left">&lt;</span>
                         <div class = "btn-start-text">Начать<br>игру</div>
                         <span class = "arrow-right">&gt;</span>
@@ -44,8 +44,8 @@
                     <label for="volume-slider" class = "label-volume">Громкость</label>
                     <input id="volume-slider" type="range" min="0" max="100" value="50">
                 </div>
-                <button id="btn-back-to-main-menu" class="btn-secondary">
-                    <span class = "arrow-left">&lt;</span><div class = "back">Назад</div>
+                <button id="btn-back-to-main-menu" class="btn-secondary btn-back">
+                    <span class = "arrow-left">&lt;</span><div>Назад</div>
                 </button>
             </div>
         </div>
@@ -57,9 +57,10 @@
                 <div class="mission-screen-header">
                     <div>
                         <h2>Выбор миссии</h2>
-                        <p class="mission-screen-subtitle">Марсоход обнаружил неисправности на поверхности. Выберите участок и восстановите цепочку узлов.</p>
+                        <p class="mission-screen-subtitle">На Марсоходе обнаружены неисправности. <br>Выберите деталь и отремонтируйте её.</p>
                     </div>
-                    <button id="btn-back-to-menu" class="btn btn-secondary btn-small">Назад</button>
+                    <button id="btn-back-to-menu" class="btn btn-secondary btn-small btn-back">
+                        <span class = "arrow-left">&lt;</span><div>Назад</div></button>
                 </div>
 
                 <div class="mission-layout">
@@ -80,7 +81,10 @@
                                 <div id="mission-problem-details" class="mission-problem-details"></div>
                             </div>
                             <div class="mission-actions">
-                                <button id="btn-start" class="btn btn-primary mission-start-btn">Открыть редактор</button>
+                                <button id="btn-mission-start" class="btn btn-primary btn-start">
+                                    <div>Открыть редактор</div>
+                                    <span class = "arrow-right">&gt;</span>
+                                </button>
                             </div>
                         </div>
                     </aside>

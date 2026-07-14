@@ -35,7 +35,7 @@ body {
     background: #06080d;
     color: var(--text-main);
     overflow: hidden;
-   
+    letter-spacing: 0.1rem;
 }
 
 .screen {
@@ -81,7 +81,7 @@ h2 {
     transform: scale(1.15);
     border-bottom: 1.5px solid var(--bg-panel);
     color: var(--text-title);
-    letter-spacing: 0.3rem;
+    
     
 }
 
@@ -93,7 +93,19 @@ h2 {
     font-weight: 600;
     letter-spacing: 0.13em;
     text-transform: uppercase;
+    letter-spacing: 0.3rem;
 }
+
+/* для кнопок со стрелками (Начать игру + Открыть редактор) */
+.btn-start{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px; /*изначальный отступ стрелок*/
+    background-color: transparent;
+}
+
+
 
 .btn-small {
     padding: 8px 12px;
@@ -119,7 +131,7 @@ h2 {
     letter-spacing: 0.001em;
     text-align: center;
     align-items: center;
-    width: 180px;
+    width: 150px;
     height: 45px;
     /* border-radius: 10px; */
     cursor: pointer;
@@ -132,6 +144,30 @@ h2 {
 .btn-secondary:hover {
     transform: scale(1.15);
     /* box-shadow:  inset 0 1px 0 rgba(255, 255, 255, 0.744), 10px 8px 10px rgb(0, 0, 0); */
+}
+
+.arrow-left,
+.arrow-right {
+    display: inline-block;
+}
+
+/* Общие настройки для кнопок Назад */
+.btn-back{
+    background: transparent;
+    color: var(--text-main);
+    border: transparent;
+}
+
+/* стрелка для кнопки назад при наведении */
+.btn-back:hover .arrow-left{
+    transform: translateX(-8px);
+    color: var(--text-title);
+}
+
+/* кнопка назад при наведении */
+.btn-back:hover {
+    color: var(--text-title);
+    text-shadow: 3px 3px 5px rgba(255, 250, 110, 0.537);
 }
 
 .modal[hidden] { display: none; }

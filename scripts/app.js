@@ -146,7 +146,7 @@ function initEditor() {
     `).join('');
   };
 
-  document.getElementById('btn-start')?.addEventListener('click', () => {
+  document.getElementById('btn-mission-start')?.addEventListener('click', () => {
     loadLevel(currentLevelIndex);
     showScreen('editor');
   });

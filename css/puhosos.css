@@ -5,7 +5,8 @@
     width: 100%;
     height: 100vh;
     background:
-        linear-gradient(135deg, rgba(6, 8, 13, 0.82), rgba(11, 17, 26, 0.9));
+        linear-gradient(135deg, rgba(6, 8, 13, 0.6), rgba(11, 17, 26, 0.7)),
+        url('../assets/images/main_menu_background.jpg');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -37,48 +38,41 @@
 .mission-screen-header {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
-    align-items: start;
-    gap: 16px;
+    gap: 10px;
     margin-bottom: 16px;
-    flex-shrink: 0; /*Не сжиматься*/
+
 }
 
-/*Нужна для центрирования текста*/
-.mission-screen-header > div:first-child {
-    grid-column: 2;
-    text-align: center;
-}
-
-/*Нужна для правой кнопки*/
-.mission-screen-header > button {
-    grid-column: 3;
+/*Кнопка назад*/
+.mission-screen-header #btn-back-to-menu {
+    grid-column: 1;
+    grid-row: 1;
     background: transparent;
     border: none;
-    color: var(--text-main);
-    justify-self: end;
+    /* color: var(--text-main); */
+    justify-self:start;
+    align-self: center;
     cursor: pointer;
 }
 
 /*Надпись "ВЫБОР МИССИИ" в верхней части панели выбора миссии*/
 .mission-screen-header h2 {
-    margin: 0;
-    color: var(--accent);
     text-transform: uppercase;
-    letter-spacing: 0.16em;
     font-size: 1.8rem;
+    color: var(--text-title);
 }
 
 /*Текст в верхней панели выбора миссии*/
 .mission-screen-subtitle {
     margin: 8px auto 0;
-    color: var(--text-muted);
+    color: var(--text-main);
     max-width: 850px;
     line-height: 1.6;
     text-align: center;
-    font-size: 1.5rem;
+    font-size: 1.6rem;
 }
 
-/*Задник панели с точками выбора миссии*/
+/*2 панели: панель марсоход с точками + панель с поломками*/
 .mission-layout {
     display: grid;
     grid-template-columns: 1.3fr 0.8fr;
@@ -89,12 +83,13 @@
 
 /*Панель с точками выбора миссии*/
 .mission-scene-panel {
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid var(--border);
-    border-radius: 0;
+    background: color-mix(in oklab, var(--accent-2) 10%, transparent);
+    border: 3px solid color-mix(in oklab, var(--accent) 20%, transparent);
+    border-radius: 0px;
     padding: 10px;
     display: flex;
     flex-direction: column;
+    box-shadow: inset 0px 0px 50px -10px var(--accent-2);
 }
 
 /*Перед панели с точками выбора миссии*/
@@ -104,7 +99,7 @@
     min-height: 0;
     border-radius: 0;
     overflow: hidden;
-    background: url('../assets/images/puhosos-background.jpg');
+    background: url('../assets/images/puhosos_no_background.png');
     background-size: cover;
     background-position: center;
 }
@@ -179,6 +174,10 @@
 .mission-info-panel {
     display: flex;
     flex-direction: column;
+    background: color-mix(in oklab, var(--accent-2) 35%, transparent);
+    border: 3px solid color-mix(in oklab, var(--accent) 20%, transparent);
+    border-radius: 0px;
+    box-shadow: inset 0px 0px 50px -10px var(--accent-2);
 }
 
 /*Окно информации о миссии */
@@ -188,9 +187,7 @@
     flex-direction: column;
     gap: 16px;
     padding: 18px;
-    border-radius: 0;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid var(--border);
+    
 }
 
 /*Панель "СЛОМАНО СЕЙЧАС" на панели информации о миссии*/
@@ -202,21 +199,25 @@
     background: rgba(255, 93, 93, 0.12);
     color: var(--accent-danger);
     font-size: 1.2rem;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
+    margin-left: -4px;
 }
 
 /*Надпись названия миссии сверху на панели информации о миссии*/
 .mission-title {
     margin: 0;
-    font-size: 1.5rem;
+    font-size: 1.6rem;
     color: var(--accent);
+    font-family: var(--accent-font);
+    letter-spacing: 0.3rem;
 }
 
 /*Надпись под названием миссии на панели инфомации о миссии*/
 .mission-problem-summary {
     margin: 0;
     color: var(--text-main);
+
     line-height: 1.5;
     font-size: 1.2rem;
 }
@@ -226,6 +227,7 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
+    
 }
 
 /*Параметры проблем миссии на панеле информации о миссии*/
@@ -236,9 +238,9 @@
     width: 100%;
     padding: 10px 12px;
     text-align: left;
-    border-radius: 12px;
+    border-radius: 6px;
     border: 1px solid var(--border);
-    background: rgba(255, 255, 255, 0.03);
+    background: color-mix(in oklab, var(--bg-dark) 35%, transparent);
     color: var(--text-main);
     cursor: pointer;
 }
@@ -246,7 +248,7 @@
 /*Настройки выбранной активной проблемы на панеле информации о миссии*/
 .problem-chip.active {
     border-color: var(--accent-danger);
-    background: rgba(255, 93, 93, 0.11);
+    background: color-mix(in oklab, var(--accent-danger) 25%, transparent);
 }
 
 /*Настройки точек проблем миссии на панеле информации о миссии*/
@@ -282,16 +284,18 @@
 /*Настройки окна "КРАТКО" на панеле информации о миссии*/
 .mission-detail-box {
     padding: 15px;
-    border-radius: 0;
-    background: rgba(0, 0, 0, 0.22);
+    background-color: rgba(0, 0, 0, 80%);
+    background: color-mix(in oklab, var(--bg-dark) 65%, transparent);
     border: 1px solid var(--border);
-    flex: 1; /*Растянули на всю высоту*/
+    box-shadow: 0 10px 15px -2px var(--shadow);
+    min-height: 340px;
+    border-radius: 6px;
 }
 
 /*Настройки надписи "КРАТКО" на панеле информации о миссии*/
 .mission-detail-label {
     font-size: 1.3rem;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.13em;
     text-transform: uppercase;
     color: var(--text-muted);
     margin-bottom: 6px;
@@ -300,25 +304,39 @@
 /*Панель КРАТКО на панеле информации о миссии*/
 .mission-problem-details {
     color: var(--text-main);
-    line-height: 1.5;
+    line-height: 1.4;
     font-size: 1.2rem;
 }
 
 /*Настройки кнопки "Открыть редактор"*/
 .mission-actions {
     display: flex;
-    justify-content: flex-end;
+    justify-content: center;
     margin-top: auto;
     flex-shrink: 0;
 }
 
-/*Кнопка старта "Открыть редактор" миссии*/
-.mission-start-btn {
+/*Кнопка "Открыть редактор" миссии*/
+#btn-mission-start {
     min-width: 180px;
     background: transparent;
     color: var(--text-main);
     cursor: pointer;
     border: none;
+    padding-bottom: 10px;
+    /* transition: 100ms ease; */
+}
+
+#btn-mission-start:hover {
+    transform: scale(1.1);
+    color: var(--text-title);
+    text-shadow: 3px 3px 5px rgba(255, 250, 110, 0.537);
+}
+
+/* стрелка для кнопки Открыть редактор при наведении */
+#btn-mission-start:hover .arrow-right{
+    transform: translateX(10px);
+    color: var(--text-title);
 }
 
 /*Пульсация точек выбора миссии*/

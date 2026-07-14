@@ -84,7 +84,7 @@ function initPuhososScreen() {
     renderPuhososSystems();
 }
 
-document.getElementById('btn-start').addEventListener('click', () => {
+document.getElementById('btn-mission-start').addEventListener('click', () => {
     startMusic();
     showScreen('puhosos');
     initPuhososScreen();
