@@ -11292,6 +11292,7 @@ LGraphNode.prototype.executeAction = function(action)
 
     // TODO refactor :: this is used fot title but not for properties!
     LGraphCanvas.onShowPropertyEditor = function(item, options, e, menu, node) {
+        return;
         var input_html = "";
         var property = item.property || "title";
         var value = node[property];
@@ -11387,6 +11388,7 @@ LGraphNode.prototype.executeAction = function(action)
 
     // refactor: there are different dialogs, some uses createDialog some dont
     LGraphCanvas.prototype.prompt = function(title, value, callback, event, multiline) {
+        return;
         var that = this;
         var input_html = "";
         title = title || "";
@@ -11508,6 +11510,7 @@ LGraphNode.prototype.executeAction = function(action)
 
     LGraphCanvas.search_limit = -1;
     LGraphCanvas.prototype.showSearchBox = function(event, options) {
+        return;
         // proposed defaults
         var def_options = { slot_from: null
                         ,node_from: null
@@ -12209,6 +12212,7 @@ LGraphNode.prototype.executeAction = function(action)
 
     // TODO refactor, theer are different dialog, some uses createDialog, some dont
     LGraphCanvas.prototype.createDialog = function(html, options) {
+        return;
         var def_options = { checkForInput: false, closeOnLeave: true, closeOnLeave_checkModified: true };
         options = Object.assign(def_options, options || {});
 
@@ -13848,6 +13852,7 @@ LGraphNode.prototype.executeAction = function(action)
     }
 
     ContextMenu.prototype.addItem = function(name, value, options) {
+        return;
         var that = this;
         options = options || {};
 
