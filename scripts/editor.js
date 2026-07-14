@@ -94,6 +94,10 @@ export class NodeEditor {
       this.progressFill.style.width = `33.3%`
       this.progressText.textContent = `33.3% `+ LEVELS[this.level.id-1].animationSteps[0]
       this.log.innerHTML = `Отсутствует выходная нода "${LEVELS[this.level.id-1].endNode}"!`
+      setTimeout(() => {
+        this.progressFill.style.width = `0%`
+        this.progressText.textContent = `0%`
+      }, 1500)
     } catch (error) {
       if (error.includes('success')) {
         if (error == LEVELS[this.level.id-1].editorSuccessMessage) {
@@ -103,11 +107,19 @@ export class NodeEditor {
           this.progressFill.style.width = `33.3%`
           this.progressText.textContent = `33.3% `+ LEVELS[this.level.id-1].animationSteps[0]
           this.log.innerHTML = `Отсутствует выходная нода "${LEVELS[this.level.id-1].endNode}"!`
+          setTimeout(() => {
+            this.progressFill.style.width = `0%`
+            this.progressText.textContent = `0%`
+          }, 1500)
         }
       } else {
         this.progressFill.style.width = `33.3%`
         this.progressText.textContent = `33.3% `+ LEVELS[this.level.id-1].animationSteps[0]
         this.log.innerHTML = error
+        setTimeout(() => {
+          this.progressFill.style.width = `0%`
+          this.progressText.textContent = `0%`
+        }, 1500)
       }
     }
     

@@ -5,6 +5,7 @@ function NodeEncoder() {
   this.onExecute = function () {
     this.setOutputData(0, 'encoder_signal');
   }
+  this.addWidget('button', 'Удалить', 0, function(value, widget, node) {node.graph.remove(node)});
 }
 
 function NodeCurrentSensor() {
@@ -17,6 +18,7 @@ function NodeCurrentSensor() {
     if (inp != 'encoder_signal') throw "Датчик тока ожидал сигнал от энкодера, но не получил его, либо получил некорректный сигнал!"
     this.setOutputData(0, 'current_sensor_fault');
   }
+  this.addWidget('button', 'Удалить', 0, function(value, widget, node) {node.graph.remove(node)});
 }
 
 function NodeGyro() {
@@ -26,6 +28,7 @@ function NodeGyro() {
   this.onExecute = function () {
     this.setOutputData(0, 'gyro_yaw');
   }
+  this.addWidget('button', 'Удалить', 0, function(value, widget, node) {node.graph.remove(node)});
 }
 
 function NodeAccel() {
@@ -35,6 +38,7 @@ function NodeAccel() {
   this.onExecute = function () {
     this.setOutputData(0, 'accel');
   }
+  this.addWidget('button', 'Удалить', 0, function(value, widget, node) {node.graph.remove(node)});
 }
 
 function NodeThrustCalc() {
@@ -50,6 +54,7 @@ function NodeThrustCalc() {
     if (inp1 != 'gyro_yaw') throw "Калькулятор тяги ожидал значение рыскания от гироскопа, но не получил его, либо получил некорректный сигнал!"
     this.setOutputData(0, 'thrust_calc_power');
   }
+  this.addWidget('button', 'Удалить', 0, function(value, widget, node) {node.graph.remove(node)});
 }
 
 function NodePwmDriver() {
@@ -62,6 +67,7 @@ function NodePwmDriver() {
     if (inp0 != 'thrust_calc_power') throw "ШИМ контроллер ожидал значение мощности от калькулятора тяги, но не получил его, либо получил некорректный сигнал!";
     throw "Pwm driver success";
   }
+  this.addWidget('button', 'Удалить', 0, function(value, widget, node) {node.graph.remove(node)});
 }
 
 // level 2 - Camera
@@ -73,6 +79,7 @@ function NodeMotorSensor() {
   this.onExecute = function () {
     this.setOutputData(0, 'motor_sensor_status');
   }
+  this.addWidget('button', 'Удалить', 0, function(value, widget, node) {node.graph.remove(node)});
 }
 
 function NodeHeatController() {
@@ -85,6 +92,7 @@ function NodeHeatController() {
     if (inp0 != 'motor_sensor_status') throw "Контроллер нагрева ожидал статус от датчика мотора, но не получил его, либо получил некорректный сигнал!"
     this.setOutputData(0, 'heat_controller_heat');
   }
+  this.addWidget('button', 'Удалить', 0, function(value, widget, node) {node.graph.remove(node)});
 }
 
 function NodeVibCtrl() {
@@ -97,6 +105,7 @@ function NodeVibCtrl() {
     if (inp0 != 'motor_sensor_status') throw "Контроллер вибрации ожидал статус от датчика мотора, но не получил его, либо получил некорректный сигнал!"
     this.setOutputData(0, 'vib_controller_vib');
   }
+  this.addWidget('button', 'Удалить', 0, function(value, widget, node) {node.graph.remove(node)});
 }
 
 function NodeAngleEncoder() {
@@ -112,6 +121,7 @@ function NodeAngleEncoder() {
     if (inp1 != 'heat_controller_heat') throw "Энкодер угла руки ожидал значение нагрева от контроллера нагрева, но не получил его, либо получил некорректный сигнал!"
     this.setOutputData(0, 'angle_encoder_angle');
   }
+  this.addWidget('button', 'Удалить', 0, function(value, widget, node) {node.graph.remove(node)});
 }
 
 function NodeFocusRelay() {
@@ -124,6 +134,7 @@ function NodeFocusRelay() {
     if (inp0 != 'angle_encoder_angle') throw "Реле фокуса ожидало значение угла от энкодера угла, но не получило его, либо получило некорректный сигнал!"
     this.setOutputData(0, 'focus_relay_switch');
   }
+  this.addWidget('button', 'Удалить', 0, function(value, widget, node) {node.graph.remove(node)});
 }
 
 function NodeLaserRangefinder() {
@@ -136,6 +147,7 @@ function NodeLaserRangefinder() {
     if (inp0 != 'focus_relay_switch') throw "Лазерный дальномер ожидал сигнал переключения от реле фокуса, но не получил его, либо получил некорректный сигнал!"
     this.setOutputData(0, 'laser_rangefinder_distance');
   }
+  this.addWidget('button', 'Удалить', 0, function(value, widget, node) {node.graph.remove(node)});
 }
 
 function NodeKinematicCalc() {
@@ -148,6 +160,7 @@ function NodeKinematicCalc() {
     if (inp0 != 'laser_rangefinder_distance') throw "Кинематический калькулятор ожидал значение дистанции от лазерного дальномера, но не получил его, либо получил некорректный сигнал!"
     this.setOutputData(0, 'kinematic_calc_angles');
   }
+  this.addWidget('button', 'Удалить', 0, function(value, widget, node) {node.graph.remove(node)});
 }
 
 function NodeArmDriver() {
@@ -157,8 +170,9 @@ function NodeArmDriver() {
   this.onExecute = function () {
     var inp0 = this.getInputData(0);
     if (inp0 != 'kinematic_calc_angles') throw "Мотор руки ожидал значение рассчитанного угла от кинематического калькулятора, но не получил его, либо получил некорректный сигнал!";
-    throw "Ard driver success";
+    throw "Arm driver success";
   }
+  this.addWidget('button', 'Удалить', 0, function(value, widget, node) {node.graph.remove(node)});
 }
 
 // Level 3 - Drill
@@ -171,6 +185,7 @@ function NodeCableSwitch() {
   this.onExecute = function () {
     this.setOutputData(0, 'cable_switch_reserv_channel');
   }
+  this.addWidget('button', 'Удалить', 0, function(value, widget, node) {node.graph.remove(node)});
 }
 
 function NodeTurretHeat() {
@@ -183,6 +198,7 @@ function NodeTurretHeat() {
     if (inp0 != 'cable_switch_reserv_channel') throw "Сенсор нагрева бура ожидал резервный канал от резервного кабеля, но не получил его, либо получил некорректный сигнал!"
     this.setOutputData(0, 'turret_heat_heat');
   }
+  this.addWidget('button', 'Удалить', 0, function(value, widget, node) {node.graph.remove(node)});
 }
 
 function NodeDrillVib() {
@@ -195,6 +211,7 @@ function NodeDrillVib() {
     if (inp0 != 'cable_switch_reserv_channel') throw "Сенсор вибрации бура ожидал резервный канал от резервного кабеля, но не получил его, либо получил некорректный сигнал!"
     this.setOutputData(0, 'drill_vib_vib');
   }
+  this.addWidget('button', 'Удалить', 0, function(value, widget, node) {node.graph.remove(node)});
 }
 
 function NodePowerPulse() {
@@ -207,6 +224,7 @@ function NodePowerPulse() {
     if (inp0 != 'cable_switch_reserv_channel') throw "Сенсор пульсации мощности ожидал резервный канал от резервного кабеля, но не получил его, либо получил некорректный сигнал!"
     this.setOutputData(0, 'power_pulse_pulse');
   }
+  this.addWidget('button', 'Удалить', 0, function(value, widget, node) {node.graph.remove(node)});
 }
 
 function NodeDrillCalib() {
@@ -225,6 +243,7 @@ function NodeDrillCalib() {
     if (inp2 != 'power_pulse_pulse') throw "Калибратор бура ожидал значение пульсации мощности от сенсора пульсации мощности, но не получил его, либо получил некорректный сигнал!"
     this.setOutputData(0, 'drill_calib_calibration');
   }
+  this.addWidget('button', 'Удалить', 0, function(value, widget, node) {node.graph.remove(node)});
 }
 
 function NodeDrill() {
@@ -236,6 +255,7 @@ function NodeDrill() {
     if (inp0 != 'drill_calib_calibration') throw "Бур ожидал калиброванный сигнал от калибратора, но не получил его, либо получил некорректный сигнал!";
     throw "Drill success";
   }
+  this.addWidget('button', 'Удалить', 0, function(value, widget, node) {node.graph.remove(node)});
 }
 
 // Level 4
@@ -247,6 +267,7 @@ function NodeTempSensor() {
   this.onExecute = function () {
     this.setOutputData(0, 'temp_sensor_temperature');
   }
+  this.addWidget('button', 'Удалить', 0, function(value, widget, node) {node.graph.remove(node)});
 }
 
 function NodeDayNightSensor() {
@@ -257,6 +278,7 @@ function NodeDayNightSensor() {
   this.onExecute = function () {
     this.setOutputData(0, 'day_night_sensor_state');
   }
+  this.addWidget('button', 'Удалить', 0, function(value, widget, node) {node.graph.remove(node)});
 }
 
 function NodeHeater() {
@@ -269,6 +291,7 @@ function NodeHeater() {
     if (inp0 != 'temp_sensor_temperature') throw "Нагреватель ожидал значение температуры от датчика температуры, но не получил его, либо получил некорректный сигнал!"
     this.setOutputData(0, 'heater_heat');
   }
+  this.addWidget('button', 'Удалить', 0, function(value, widget, node) {node.graph.remove(node)});
 }
 function NodeCooler() {
   this.addInput("Температура", "text");
@@ -280,6 +303,7 @@ function NodeCooler() {
     if (inp0 != 'temp_sensor_temperature') throw "Охладитель ожидал значение температуры от датчика температуры, но не получил его, либо получил некорректный сигнал!"
     this.setOutputData(0, 'cooler_cool');
   }
+  this.addWidget('button', 'Удалить', 0, function(value, widget, node) {node.graph.remove(node)});
 }
 
 function NodeTempBalancer() {
@@ -301,6 +325,7 @@ function NodeTempBalancer() {
     if (inp3 != 'cooler_cool') throw "Балансировщик температуры ожидал охлаждение от охладителя, но не получил его, либо получил некорректный сигнал!"
     this.setOutputData(0, 'temp_balancer_balanced');
   }
+  this.addWidget('button', 'Удалить', 0, function(value, widget, node) {node.graph.remove(node)});
 }
 
 function NodeBatteryController() {
@@ -312,6 +337,7 @@ function NodeBatteryController() {
     if (inp0 != 'temp_balancer_balanced') throw "Контроллер батарей ожидал сбалансированную температуру от балансировщика температур, но не получил её, либо получил некорректный сигнал!";
     throw "Battery controller success"
   }
+  this.addWidget('button', 'Удалить', 0, function(value, widget, node) {node.graph.remove(node)});
 }
 
 // Level 5
@@ -324,6 +350,7 @@ function NodeBackupBus() {
   this.onExecute = function () {
     this.setOutputData(0, 'backup_bus_power');
   }
+  this.addWidget('button', 'Удалить', 0, function(value, widget, node) {node.graph.remove(node)});
 }
 
 function NodeAntennaHeater() {
@@ -336,6 +363,7 @@ function NodeAntennaHeater() {
     if (inp0 != 'backup_bus_power') throw "Обогреватель антенны ожидал питание от шины резервного питания, но не получил его, либо получил некорректный сигнал!"
     this.setOutputData(0, 'antenna_heater_heat');
   }
+  this.addWidget('button', 'Удалить', 0, function(value, widget, node) {node.graph.remove(node)});
 }
 
 function NodeAntennaWiggler() { // Звучит смешно
@@ -348,6 +376,7 @@ function NodeAntennaWiggler() { // Звучит смешно
     if (inp0 != 'backup_bus_power') throw "Расшатыватель антенны ожидал питание от шины резервного питания, но не получил его, либо получил некорректный сигнал!"
     this.setOutputData(0, 'antenna_wiggler_wiggle');
   }
+  this.addWidget('button', 'Удалить', 0, function(value, widget, node) {node.graph.remove(node)});
 }
 
 function NodeAntennaUnlocker() {
@@ -366,6 +395,7 @@ function NodeAntennaUnlocker() {
     if (inp2 != 'backup_bus_power') throw "Элемент разблокировки антенны ожидал питание от шины резервного питания, но не получил его, либо получил некорректный сигнал!"
     this.setOutputData(0, 'antenna_unlocker_unlocked');
   }
+  this.addWidget('button', 'Удалить', 0, function(value, widget, node) {node.graph.remove(node)});
 }
 
 function NodeEarthPointer() {
@@ -378,6 +408,7 @@ function NodeEarthPointer() {
     if (inp0 != 'antenna_unlocker_unlocked') throw "Элемент наведения на Землю ожидал разблокировку от элемента разблокировки антенны, но не получил его, либо получил некорректный сигнал!"
     this.setOutputData(0, 'earth_pointer_pointed');
   }
+  this.addWidget('button', 'Удалить', 0, function(value, widget, node) {node.graph.remove(node)});
 }
 
 function NodeTestSignal() {
@@ -389,6 +420,7 @@ function NodeTestSignal() {
     if (inp0 != 'earth_pointer_pointed') throw "Элемент тестового сигнала ожидал корректную наводку от элемента наведения на Землю, но не получил его, либо получил некорректный сигнал!";
     throw "Test signal success"
   }
+  this.addWidget('button', 'Удалить', 0, function(value, widget, node) {node.graph.remove(node)});
 }
 
 // Level arrays
