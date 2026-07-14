@@ -111,7 +111,6 @@
 }
 
 .palette-item {
-    display: flex;
     align-items: center;
     gap: 10px;
     padding: 14px 12px;
@@ -133,7 +132,11 @@
 }
 
 .palette-item .p-name {
-    flex: 1;
+    word-break: break-word;
+}
+
+.palette-item .p-io {
+    font-size: 0.75rem;
     word-break: break-word;
 }
 

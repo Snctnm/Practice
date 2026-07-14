@@ -621,8 +621,8 @@ export const NODES = [
 ]
 
 export function getLevelNodes(level) {
-  ret = []
-  for (let i = 0; i < Nodes.length; i++) {
+  let ret = []
+  for (let i = 0; i < NODES.length; i++) {
     if (NODES[i].level == level) {
       ret.push(NODES[i]);
     }
