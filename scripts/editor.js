@@ -1,18 +1,7 @@
-import { getNodeDef, 
-  NodeEncoder, NodeCurrentSensor, NodeGyro, NodeAccel, NodeThrustCalc, NodePwmDriver
+import { 
+  NODES, getLevelNodes
  } from './nodes.js';
 import { LEVELS } from './levels.js';
-
-export const EDITOR_CONFIG = {
-  allowCanvasNavigation: false,
-  nodeMinWidth: 280,
-  nodeSlotHeight: 999,
-  nodeTitleHeight: 46,
-  nodeTextSize: 17,
-  slotHitWidth: 48,
-  slotHitHeight: 36,
-  slotVisualRadius: 9,
-};
 
 
 export class NodeEditor {
@@ -25,12 +14,10 @@ export class NodeEditor {
     this.graph_canvas = new LiteGraph.LGraphCanvas( canvas, this.graph );
 
     this.level = null;
-    LiteGraph.registerNodeType('encoder', NodeEncoder)
-    LiteGraph.registerNodeType('current_sensor', NodeCurrentSensor)
-    LiteGraph.registerNodeType('gyro', NodeGyro)
-    LiteGraph.registerNodeType('accel', NodeAccel)
-    LiteGraph.registerNodeType('thrust_calc', NodeThrustCalc)
-    LiteGraph.registerNodeType('pwm_driver', NodePwmDriver)
+    
+    for (let i = 0; i < NODES.length; i++) {
+      LiteGraph.registerNodeType(NODES[i].id, NODES[i].node)
+    }
 
   }
   
@@ -73,7 +60,7 @@ export class NodeEditor {
   }
 
   restart() {
-    //this.graph.clear();
+    this.graph.clear();
   }
 
   refresh() {
