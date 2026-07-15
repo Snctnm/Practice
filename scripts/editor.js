@@ -2,6 +2,8 @@ import {
   NODES, getLevelNodes
  } from './nodes.js';
 import { LEVELS } from './levels.js';
+import { translateText, translateNodeIO } from './translate.js';
+
 
 function drop(ev) {
     ev.preventDefault();
@@ -23,14 +25,8 @@ export class NodeEditor {
 
     this.level = null;
 
-
     this.progressFill = document.getElementById('progress-fill')
     this.progressText = document.getElementById('progress-text')
-
-    
-    for (let i = 0; i < NODES.length; i++) { // Регистрируем кастомные ноды
-      LiteGraph.registerNodeType(NODES[i].id, NODES[i].node)
-    }
 
     canvas.addEventListener("drop", (event) => {
       let data = drop(event);
@@ -41,24 +37,29 @@ export class NodeEditor {
   }
   
   createNodes() {
-    console.log('Create Nodes')
-    console.log(this.level)
     if (!this.level) throw "No level specified";
     var palette = this.level['palette'];
 
     let palette_items = '';
 
     // генерируем палитру нод которые можно перетащить
-    getLevelNodes(this.level.id).forEach(element => {
+    getLevelNodes(this.level.id, settings.language).forEach(element => {
+      LiteGraph.registerNodeType(element.id, element.node)
       palette_items += `<div class="palette-item" draggable="true" id="${element.id}" ondragstart="event.dataTransfer.setData('Text/html', event.target.id)"><div class="p-icon">${element.title}</div>`
       if (element.inputs.length > 0) {
-        palette_items += '<div class="p-io">Входы:</div>'
+        if (settings.language == 'ru')
+          palette_items += '<div class="p-io">Входы:</div>';
+        else
+          palette_items += '<div class="p-io">Inputs:</div>';
       }
       for (var i = 0; i < element.inputs.length; i++) {
         palette_items += `<div class="p-io">• ${element.inputs[i]}</div>`
       }
       if (element.outputs.length > 0) {
-        palette_items += `<div class="p-io">Выходы:</div>`
+        if (settings.language == 'ru')
+          palette_items += `<div class="p-io">Выходы:</div>`;
+        else
+          palette_items += `<div class="p-io">Outputs:</div>`;
       }
       for (var i = 0; i < element.outputs.length; i++) {
         palette_items += `<div class="p-io">• ${element.outputs[i]}</div>`
@@ -93,20 +94,26 @@ export class NodeEditor {
       this.graph.runStep();
       this.progressFill.style.width = `33.3%`
       this.progressText.textContent = `33.3% `+ LEVELS[this.level.id-1].animationSteps[0]
-      this.log.innerHTML = `Отсутствует выходная нода "${LEVELS[this.level.id-1].endNode}"!`
+      if (settings.language == 'ru')
+        this.log.innerHTML = `Отсутствует выходная нода "${translateText("node-"+LEVELS[this.level.id-1].endNode, settings.language)}"!`;
+      else 
+        this.log.innerHTML = `Exiting node "${translateText("node-"+LEVELS[this.level.id-1].endNode, settings.language)}" not found!`;
       setTimeout(() => {
         this.progressFill.style.width = `0%`
         this.progressText.textContent = `0%`
       }, 1500)
     } catch (error) {
-      if (error.includes('success')) {
+      if (typeof(error) == String) {
         if (error == LEVELS[this.level.id-1].editorSuccessMessage) {
           this.progressAnimate()
           console.log('Success!')
         } else {
           this.progressFill.style.width = `33.3%`
           this.progressText.textContent = `33.3% `+ LEVELS[this.level.id-1].animationSteps[0]
-          this.log.innerHTML = `Отсутствует выходная нода "${LEVELS[this.level.id-1].endNode}"!`
+          if (settings.language == 'ru')
+            this.log.innerHTML = `Отсутствует выходная нода "${translateText("node-"+LEVELS[this.level.id-1].endNode, settings.language)}"!`;
+          else 
+            this.log.innerHTML = `Exiting node "${translateText("node-"+LEVELS[this.level.id-1].endNode, settings.language)}" not found!`;
           setTimeout(() => {
             this.progressFill.style.width = `0%`
             this.progressText.textContent = `0%`
@@ -115,7 +122,12 @@ export class NodeEditor {
       } else {
         this.progressFill.style.width = `33.3%`
         this.progressText.textContent = `33.3% `+ LEVELS[this.level.id-1].animationSteps[0]
-        this.log.innerHTML = error
+        if (settings.language == 'ru') {
+          this.log.innerHTML = `Элемент "${translateText("node-"+error.node, settings.language)}" ожидал сигнал или значение "${translateNodeIO(error.expected, settings.language)}" от элемента "${translateText("node-"+error.from, settings.language)}", но не получил его, либо получил некорректный сигнал!`
+        } else {
+          this.log.innerHTML = `Node "${translateText("node-"+error.node, settings.language)}" expected signal or value "${translateNodeIO(error.expected, settings.language)}" from node "${translateText("node-"+error.from, settings.language)}", but did not get it, or got incorrect signal!`
+        }
+        
         setTimeout(() => {
           this.progressFill.style.width = `0%`
           this.progressText.textContent = `0%`

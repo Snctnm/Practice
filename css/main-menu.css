@@ -248,3 +248,7 @@
 #settings-panel.hidden {
     display: none !important;
 }
+
+#language-toggle {
+    background-color: transparent;
+}
