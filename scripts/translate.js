@@ -139,7 +139,12 @@ export function translateIndex(lang) {
     document.getElementById('editor-system-state').innerHTML = translateText('editor-system-state', lang)
     document.getElementById('editor-progress-label').innerHTML = translateText('editor-progress-label', lang)
     document.getElementById('editor-log').innerHTML = translateText('editor-log', lang)
+    document.getElementById('editor-problems').innerHTML = translateText('editor-problems', lang)
     document.getElementById('btn-back-to-missions').innerHTML = translateText('editor-to-missions', lang)
     document.getElementById('btn-restart').innerHTML = translateText('editor-reset', lang)
     document.getElementById('btn-run').innerHTML = translateText('editor-check', lang)
+    if (settings.language == 'ru') 
+        document.getElementById('music-toggle').textContent = settings.music ? 'Вкл' : 'Выкл';
+    else 
+        document.getElementById('music-toggle').textContent = settings.music ? 'On' : 'Off';
 }

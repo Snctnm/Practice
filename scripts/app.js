@@ -74,9 +74,9 @@ function updateMissionDetails() {
   const level = LEVELS[currentLevelIndex];
   if (!level) return;
 
-  if (titleEl) titleEl.textContent = level.title;
-  if (summaryEl) summaryEl.textContent = level.problem;
-  if (detailsEl) detailsEl.textContent = level.problems[currentProblemIndex]?.text || level.problem;
+  if (titleEl) titleEl.textContent = level.title[settings.language];
+  if (summaryEl) summaryEl.textContent = level.problem[settings.language];
+  if (detailsEl) detailsEl.textContent = level.problems[currentProblemIndex][settings.language]?.text || level.problem[settings.language];
 
   if (markersEl) {
     markersEl.querySelectorAll('.mission-marker').forEach((marker) => {
@@ -89,8 +89,8 @@ function updateMissionDetails() {
       <button class="problem-chip ${index === currentProblemIndex ? 'active' : ''}" data-problem-index="${index}">
         <span class="problem-dot"></span>
         <span class="problem-chip-text">
-          <span class="problem-chip-title">${problem.text}</span>
-          <span class="problem-chip-desc">${problem.critical ? 'Критично' : 'Нужно проверить'}</span>
+          <span class="problem-chip-title">${problem.text[settings.language]}</span>
+          <span class="problem-chip-desc">${(settings.language == 'ru') ? (problem.critical ? 'Критично' : 'Нужно проверить') : (problem.critical ? 'Critical' : 'Needs checking')}</span>
         </span>
       </button>
     `).join('');
@@ -111,7 +111,7 @@ function renderMissionList() {
   markersEl.innerHTML = LEVELS.map((level, index) => `
     <button class="mission-marker ${index === currentLevelIndex ? 'active' : ''}" data-index="${index}" style="left: ${level.position?.left || '50%'}; top: ${level.position?.top || '50%'};">
       <span class="marker-dot"></span>
-      <span class="mission-marker-label">${level.title}</span>
+      <span class="mission-marker-label">${level.title[settings.language]}</span>
     </button>
   `).join('');
 
@@ -143,7 +143,7 @@ function initEditor() {
     if (!level) return;
     editor.setLevel(level);
     document.getElementById('problem-list').innerHTML = level.problems.map((p) => `
-      <li class="problem-item"><span class="p-status critical">CRITICAL</span><span>${p.text}</span></li>
+      <li class="problem-item"><span class="p-status critical">CRITICAL</span> <span>${p.text[settings.language]}</span></li>
     `).join('');
   };
 
@@ -193,7 +193,10 @@ document.getElementById('btn-back-to-missions')?.addEventListener('click', () =>
 document.getElementById('music-toggle')?.addEventListener('click', function () {
   settings.music = !settings.music;
   this.classList.toggle('active', settings.music);
-  this.textContent = settings.music ? 'Вкл' : 'Выкл';
+  if (settings.language == 'ru') 
+    this.textContent = settings.music ? 'Вкл' : 'Выкл';
+  else 
+    this.textContent = settings.music ? 'On' : 'Off';
   settings.music ? startMusic() : stopMusic();
 });
 

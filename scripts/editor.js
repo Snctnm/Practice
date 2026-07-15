@@ -14,7 +14,6 @@ function drop(ev) {
 
 export class NodeEditor {
   constructor(canvas, svg, palette, log, successCallback) {
-    console.log('Init editor')
     this.canvas = canvas;
     this.svg = svg;
     this.palette = palette;
@@ -38,8 +37,6 @@ export class NodeEditor {
   }
   
   createNodes() {
-    console.log('Create Nodes')
-    console.log(this.level)
     if (!this.level) throw "No level specified";
     var palette = this.level['palette'];
 
@@ -47,7 +44,6 @@ export class NodeEditor {
 
     // генерируем палитру нод которые можно перетащить
     getLevelNodes(this.level.id, settings.language).forEach(element => {
-      console.log(element)
       LiteGraph.registerNodeType(element.id, element.node)
       palette_items += `<div class="palette-item" draggable="true" id="${element.id}" ondragstart="event.dataTransfer.setData('Text/html', event.target.id)"><div class="p-icon">${element.title}</div>`
       if (element.inputs.length > 0) {

@@ -456,7 +456,6 @@ export let NODES = [
 ]
 
 export function getLevelNodes(level, lang) {
-  console.log('Level nodes ', level, ' Lang: ', lang)
   let ret = []
   for (let i = 0; i < NODES.length; i++) {
     if (NODES[i].level == level) {
