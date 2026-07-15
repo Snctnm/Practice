@@ -101,13 +101,6 @@ h2 {
     background-color: transparent;
 }
 
-
-
-.btn-small {
-    padding: 8px 12px;
-    font-size: 0.8rem;
-}
-
 .modal {
     position: fixed;
     inset: 0;
@@ -129,7 +122,6 @@ h2 {
     align-items: center;
     width: 150px;
     height: 45px;
-    /* border-radius: 10px; */
     cursor: pointer;
     transition: 180ms ease;
     text-transform: lowercase;
