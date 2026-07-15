@@ -1,5 +1,6 @@
 import { LEVELS } from './levels.js';
 import { NodeEditor } from './editor.js';
+import { translateText, translateIndex } from './translate.js';
 
 const screens = {
   menu: document.getElementById('screen-menu'),
@@ -12,10 +13,11 @@ const menuButtons = document.getElementById('menu-panel');
 const settingsPanel = document.getElementById('settings-panel');
 const volumeSlider = document.getElementById('volume-slider');
 
-let settings = { music: true, volume: 0.1 };
 let musicPlaying = false;
 let currentLevelIndex = 0;
 let currentProblemIndex = 0;
+
+let editor = null;
 
 if (bgMusic) {
   bgMusic.volume = settings.volume;
@@ -33,8 +35,6 @@ function stopMusic() {
   bgMusic.currentTime = 0;
   musicPlaying = false;
 }
-
-let editor;
 
 function showScreen(screenName) {
   Object.values(screens).forEach((screen) => {
@@ -74,9 +74,9 @@ function updateMissionDetails() {
   const level = LEVELS[currentLevelIndex];
   if (!level) return;
 
-  if (titleEl) titleEl.textContent = level.title;
-  if (summaryEl) summaryEl.textContent = level.problem;
-  if (detailsEl) detailsEl.textContent = level.problems[currentProblemIndex]?.text || level.problem;
+  if (titleEl) titleEl.textContent = level.title[settings.language];
+  if (summaryEl) summaryEl.textContent = level.problem[settings.language];
+  if (detailsEl) detailsEl.textContent = level.problems[currentProblemIndex][settings.language]?.text || level.problem[settings.language];
 
   if (markersEl) {
     markersEl.querySelectorAll('.mission-marker').forEach((marker) => {
@@ -89,8 +89,8 @@ function updateMissionDetails() {
       <button class="problem-chip ${index === currentProblemIndex ? 'active' : ''}" data-problem-index="${index}">
         <span class="problem-dot"></span>
         <span class="problem-chip-text">
-          <span class="problem-chip-title">${problem.text}</span>
-          <span class="problem-chip-desc">${problem.critical ? 'Критично' : 'Нужно проверить'}</span>
+          <span class="problem-chip-title">${problem.text[settings.language]}</span>
+          <span class="problem-chip-desc">${(settings.language == 'ru') ? (problem.critical ? 'Критично' : 'Нужно проверить') : (problem.critical ? 'Critical' : 'Needs checking')}</span>
         </span>
       </button>
     `).join('');
@@ -111,7 +111,7 @@ function renderMissionList() {
   markersEl.innerHTML = LEVELS.map((level, index) => `
     <button class="mission-marker ${index === currentLevelIndex ? 'active' : ''}" data-index="${index}" style="left: ${level.position?.left || '50%'}; top: ${level.position?.top || '50%'};">
       <span class="marker-dot"></span>
-      <span class="mission-marker-label">${level.title}</span>
+      <span class="mission-marker-label">${level.title[settings.language]}</span>
     </button>
   `).join('');
 
@@ -134,7 +134,7 @@ function initEditor() {
 
   if (!canvas || !svg || !palette || !log) return;
 
-  editor = new NodeEditor(canvas, svg, palette, log, [showScreen, 'missions']);
+  editor = new NodeEditor(canvas, svg, palette, log, [showScreen, 'missions'], settings.language);
   editor.initEvents();
   window.addEventListener('resize', () => {editor.resize()})
 
@@ -143,7 +143,7 @@ function initEditor() {
     if (!level) return;
     editor.setLevel(level);
     document.getElementById('problem-list').innerHTML = level.problems.map((p) => `
-      <li class="problem-item"><span class="p-status critical">CRITICAL</span><span>${p.text}</span></li>
+      <li class="problem-item"><span class="p-status critical">CRITICAL</span> <span>${p.text[settings.language]}</span></li>
     `).join('');
   };
 
@@ -193,8 +193,19 @@ document.getElementById('btn-back-to-missions')?.addEventListener('click', () =>
 document.getElementById('music-toggle')?.addEventListener('click', function () {
   settings.music = !settings.music;
   this.classList.toggle('active', settings.music);
-  this.textContent = settings.music ? 'Вкл' : 'Выкл';
+  if (settings.language == 'ru') 
+    this.textContent = settings.music ? 'Вкл' : 'Выкл';
+  else 
+    this.textContent = settings.music ? 'On' : 'Off';
   settings.music ? startMusic() : stopMusic();
+});
+
+document.getElementById('language-toggle')?.addEventListener('click', function () {
+  if (settings.language == 'ru') settings.language = 'en';
+  else settings.language = 'ru';
+  this.classList.toggle('active', settings.language);
+  this.textContent = settings.language;
+  translateIndex(settings.language)
 });
 
 volumeSlider?.addEventListener('input', (event) => {
@@ -203,3 +214,6 @@ volumeSlider?.addEventListener('input', (event) => {
 });
 
 window.showEditorScreen = () => showScreen('editor');
+
+translateIndex(settings.language);
+document.getElementById('language-toggle').textContent = settings.language;
