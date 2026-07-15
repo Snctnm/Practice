@@ -69,8 +69,6 @@
     
     display: flex;
     flex-direction: column;
-
-    
 }
 
 /*Общие настройки кнопок в главном меню*/
@@ -80,7 +78,6 @@
     gap: 2px;
     width: 280px;
     margin: 50px auto 20px auto;
-        
 }
 
 /* управление КАЖДОЙ кнопкой */

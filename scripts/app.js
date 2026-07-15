@@ -142,8 +142,6 @@ function initEditor() {
     const level = LEVELS[index];
     if (!level) return;
     editor.setLevel(level);
-    document.getElementById('level-badge').textContent = `УРОВЕНЬ ${level.id}/${LEVELS.length}`;
-    document.getElementById('level-title').textContent = level.title;
     document.getElementById('problem-list').innerHTML = level.problems.map((p) => `
       <li class="problem-item"><span class="p-status critical">CRITICAL</span><span>${p.text}</span></li>
     `).join('');
