@@ -155,7 +155,7 @@ h2 {
 
 /* стрелка для кнопки назад при наведении */
 .btn-back:hover .arrow-left{
-    transform: translateX(-8px);
+    transform: translateX(-10px);
     color: var(--text-title);
 }
 

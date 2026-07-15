@@ -36,23 +36,9 @@
 
 /*Верхняя часть панели выбора миссии*/
 .mission-screen-header {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    gap: 10px;
+    display: flex;
     margin-bottom: 16px;
-
-}
-
-/*Кнопка назад*/
-.mission-screen-header #btn-back-to-menu {
-    grid-column: 1;
-    grid-row: 1;
-    background: transparent;
-    border: none;
-    /* color: var(--text-main); */
-    justify-self:start;
-    align-self: center;
-    cursor: pointer;
+    justify-content: center;
 }
 
 /*Надпись "ВЫБОР МИССИИ" в верхней части панели выбора миссии*/
@@ -83,13 +69,13 @@
 
 /*Панель с точками выбора миссии*/
 .mission-scene-panel {
-    background: color-mix(in oklab, var(--accent-2) 10%, transparent);
-    border: 3px solid color-mix(in oklab, var(--accent) 20%, transparent);
+    /* background: color-mix(in oklab, var(--accent-2) 10%, transparent);
+    border: 3px solid color-mix(in oklab, var(--accent) 20%, transparent); */
     border-radius: 0px;
     padding: 10px;
     display: flex;
     flex-direction: column;
-    box-shadow: inset 0px 0px 50px -10px var(--accent-2);
+    /* box-shadow: inset 0px 0px 50px -10px var(--accent-2); */
 }
 
 /*Перед панели с точками выбора миссии*/
@@ -99,8 +85,9 @@
     min-height: 0;
     border-radius: 0;
     overflow: hidden;
-    background: url('../assets/images/puhosos_no_background.png');
-    background-size: cover;
+    background: url('../assets/images/puhosos_original.png');
+    background-size: contain;
+    background-repeat: no-repeat;
     background-position: center;
 }
 
@@ -124,37 +111,27 @@
     z-index: 3;
 }
 
-/*Настройки не выбранной точки на панеле выбора миссии*/
+/*Настройки НЕ выбранной точки на панеле выбора миссии*/
 .mission-marker .marker-dot {
-    width: 22px;
-    height: 22px;
+    width: 25px;
+    height: 25px;
     border-radius: 999px;
     border: 2px solid rgba(255, 255, 255, 0.92);
     background: linear-gradient(135deg, #ff7a6b, var(--accent-danger));
-    box-shadow: 0 0 0 0 rgba(255, 93, 93, 0.55), inset 0 0 0 3px rgba(255,255,255,0.2);
+    box-shadow: 0 0 0 0 rgba(255, 93, 93, 0.55), inset 0 0 0 3px rgba(255, 255, 255, 0.2);
     animation: missionPulse 1.2s infinite;
     position: relative;
-}
-
-/*Настройки анимации не выбранной точки на панеле выбора миссии*/
-.mission-marker .marker-dot::before {
-    content: '';
-    position: absolute;
-    inset: -6px;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 93, 93, 0.35);
+    outline: 2px solid rgba(255, 93, 93, 0.45);
+    outline-offset: 2px;
 }
 
 /*Настройки точки если она выбрана на панеле выбора миссии*/
 .mission-marker.active .marker-dot {
-    background: linear-gradient(135deg, var(--accent), #1f8fb8);
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
     box-shadow: 0 0 0 6px rgba(110, 231, 255, 0.16), inset 0 0 0 3px rgba(255,255,255,0.24);
     animation: none;
-}
-
-/*Настройки анимации точки если она выбрана на панеле выбора миссии*/
-.mission-marker.active .marker-dot::before {
-    border-color: rgba(110, 231, 255, 0.38);
+    outline: 2px solid rgba(110, 231, 255, 0.38);
+    outline-offset: 2px;
 }
 
 /*Надписи миссий под точками на панеле выбора миссии*/
@@ -166,7 +143,7 @@
     font-size: 1rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--border);
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
 }
 
@@ -258,7 +235,7 @@
     border-radius: 999px;
     background: var(--accent-danger);
     box-shadow: 0 0 0 0 rgba(255, 93, 93, 0.6);
-    animation: missionPulse 1.15s infinite;
+    animation: missionPulseMini 1.15s infinite;
     flex-shrink: 0;
 }
 
@@ -308,41 +285,64 @@
     font-size: 1.2rem;
 }
 
-/*Настройки кнопки "Открыть редактор"*/
+
+
+
+/*Настройки родителя для кнопок Назад и Открыть Редактор*/
 .mission-actions {
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     margin-top: auto;
     flex-shrink: 0;
+}
+
+/*Кнопка назад*/
+#btn-back-to-menu {
+    background: transparent;
+    border: none;
+    /* color: var(--text-main); */
+    justify-self:start;
+    align-self: center;
+    cursor: pointer;
+    font-size: 1.3rem;
+   
 }
 
 /*Кнопка "Открыть редактор" миссии*/
 #btn-mission-start {
     min-width: 180px;
     background: transparent;
-    color: var(--text-main);
+    color: var(--accent);
     cursor: pointer;
     border: none;
-    padding-bottom: 10px;
-    /* transition: 100ms ease; */
+    transition: 120ms ease;
+    font-size: 1.3rem;
+    margin-right: 20px;
+    text-shadow: 2px 2px 5px color-mix(in srgb, var(--text-title) 65%, transparent);
 }
 
 #btn-mission-start:hover {
     transform: scale(1.1);
     color: var(--text-title);
-    text-shadow: 3px 3px 5px rgba(255, 250, 110, 0.537);
+    text-shadow: 3px 3px 5px color-mix(in srgb, var(--accent) 65%, transparent);
 }
 
 /* стрелка для кнопки Открыть редактор при наведении */
 #btn-mission-start:hover .arrow-right{
-    transform: translateX(10px);
+    transform: translateX(12px);
     color: var(--text-title);
 }
 
 /*Пульсация точек выбора миссии*/
 @keyframes missionPulse {
     0%, 100% { box-shadow: 0 0 0 0 rgba(255, 93, 93, 0.45); }
-    50% { box-shadow: 0 0 0 8px rgba(255, 93, 93, 0); }
+    50% { box-shadow: 0 0 0 20px rgba(255, 93, 93, 0); }
+}
+
+/*Пульсация точек выбора миссии*/
+@keyframes missionPulseMini {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 93, 93, 0.45); }
+    50% { box-shadow: 0 0 0 9px rgba(255, 93, 93, 0); }
 }
 
 /*Настройки изображения на выборе миссии*/

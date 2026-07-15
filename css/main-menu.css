@@ -207,7 +207,6 @@
     border: 1px solid var(--accent);
     outline: 1px solid var(--accent);
     outline-offset: 3px;
-   
     transition: 150ms ease;
 }
 
@@ -237,16 +236,12 @@
     
 }
 
-
 /* кнопка "Назад" на панеле настроек */
 #btn-back-to-main-menu {
     margin-top: 40px;
     margin-left: -4px;
+    
 }
-
-
-
-
 
 /*Настройка скрывающая панель настроек*/
 #menu-panel.hidden,
