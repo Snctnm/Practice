@@ -363,11 +363,33 @@
 }
 
 /*Кнопки в редакторе нодов*/
-#screen-editor .btn {
+#editor-buttons {
     display: flex;
     flex-direction: column;
-    gap: 2px;
-    width: 280px;
+    justify-content: center;
+    gap: 30px;
+    border: none;
     background-color: transparent;
-    margin: 0 auto 20px auto;
+    text-align: center;
+    cursor: pointer;
+    color: var(--text-main);
+    align-items: center;
+    /* margin-top: auto; */
+}
+
+/* кнопка ПРОВЕРКА */
+#btn-run {
+    background-color: transparent;
+
+}
+
+/* кнопка СБРОС */
+#btn-restart {
+    background-color: transparent;
+}
+
+/* кнопка К МИССИЯМ */
+#btn-back-to-missions {
+    display: inline-flex;
+    white-space: nowrap;
 }
