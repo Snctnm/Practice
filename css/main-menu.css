@@ -245,11 +245,12 @@
 }
 
 
-
-
-
 /*Настройка скрывающая панель настроек*/
 #menu-panel.hidden,
 #settings-panel.hidden {
     display: none !important;
+}
+
+#language-toggle {
+    background-color: transparent;
 }

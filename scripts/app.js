@@ -1,5 +1,6 @@
 import { LEVELS } from './levels.js';
 import { NodeEditor } from './editor.js';
+import { translateText, translateIndex } from './translate.js';
 
 const screens = {
   menu: document.getElementById('screen-menu'),
@@ -12,10 +13,11 @@ const menuButtons = document.getElementById('menu-panel');
 const settingsPanel = document.getElementById('settings-panel');
 const volumeSlider = document.getElementById('volume-slider');
 
-let settings = { music: true, volume: 0.1 };
 let musicPlaying = false;
 let currentLevelIndex = 0;
 let currentProblemIndex = 0;
+
+let editor = null;
 
 if (bgMusic) {
   bgMusic.volume = settings.volume;
@@ -33,8 +35,6 @@ function stopMusic() {
   bgMusic.currentTime = 0;
   musicPlaying = false;
 }
-
-let editor;
 
 function showScreen(screenName) {
   Object.values(screens).forEach((screen) => {
@@ -134,7 +134,7 @@ function initEditor() {
 
   if (!canvas || !svg || !palette || !log) return;
 
-  editor = new NodeEditor(canvas, svg, palette, log, [showScreen, 'missions']);
+  editor = new NodeEditor(canvas, svg, palette, log, [showScreen, 'missions'], settings.language);
   editor.initEvents();
   window.addEventListener('resize', () => {editor.resize()})
 
@@ -197,9 +197,20 @@ document.getElementById('music-toggle')?.addEventListener('click', function () {
   settings.music ? startMusic() : stopMusic();
 });
 
+document.getElementById('language-toggle')?.addEventListener('click', function () {
+  if (settings.language == 'ru') settings.language = 'en';
+  else settings.language = 'ru';
+  this.classList.toggle('active', settings.language);
+  this.textContent = settings.language;
+  translateIndex(settings.language)
+});
+
 volumeSlider?.addEventListener('input', (event) => {
   settings.volume = Number(event.target.value) / 100;
   if (bgMusic) bgMusic.volume = settings.volume;
 });
 
 window.showEditorScreen = () => showScreen('editor');
+
+translateIndex(settings.language);
+document.getElementById('language-toggle').textContent = settings.language;

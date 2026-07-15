@@ -15,7 +15,7 @@ export const LEVELS = [
     brokenNode: 'current_sensor',
     animationSteps: ['Диагностика...', 'Балансировка...', 'Восстановлено.'],
     editorSuccessMessage: "Pwm driver success",
-    endNode: "ШИМ контроллер"
+    endNode: "pwm_driver"
   },
 
   {
@@ -34,7 +34,7 @@ export const LEVELS = [
     brokenNode: 'motor_sensor',
     animationSteps: ['Диагностика...', 'Открытие крышки...', 'Фокус восстановлен.'],
     editorSuccessMessage: "Arm driver success",
-    endNode: "Мотор руки"
+    endNode: "arm_driver"
   },
   {
     id: 3,
@@ -52,7 +52,7 @@ export const LEVELS = [
     brokenNode: 'cable_switch',
     animationSteps: ['Переключение...', 'Разогрев...', 'Манипулятор готов.'],
     editorSuccessMessage: "Drill success",
-    endNode: "Бур"
+    endNode: "drill_start"
   },
   {
     id: 4,
@@ -70,7 +70,7 @@ export const LEVELS = [
     brokenNode: 'temp_sensor',
     animationSteps: ['Сканирование...', 'Стабилизация...', 'Питание нормализовано.'],
     editorSuccessMessage: "Battery controller success",
-    endNode: "Контроллер батарей"
+    endNode: "batt_controller"
   },
   {
     id: 5,
@@ -88,6 +88,6 @@ export const LEVELS = [
     brokenNode: 'backup_bus',
     animationSteps: ['Поиск сигнала...', 'Переключение...', 'Связь восстановлена.'],
     editorSuccessMessage: "Test signal success",
-    endNode: "Тестовый сигнал"
+    endNode: "test_signal"
   }
 ];

@@ -19,15 +19,15 @@
 <body>
     <section id="screen-menu" class="screen screen-active">
         <div class="menu-container">
-            <h1 class="game-title">Марсоход</h1>
-            <p class="subtitle">Система отладки и восстановления бортовых систем</p>
+            <h1 class="game-title" id="game-title">Марсоход</h1>
+            <p class="subtitle" id="game-subtitle">Система отладки и восстановления бортовых систем</p>
 
             <div id = "menu-panel" class = "main-panel">
-                <h2>Главное меню</h2>
+                <h2 id="main-menu-text">Главное меню</h2>
                 <div class="menu-buttons">
                     <button id="btn-open-missions" class="btn-large btn-primary btn-start">
                         <span class = "arrow-left">&lt;</span>
-                        <div class = "btn-start-text">Начать<br>игру</div>
+                        <div class = "btn-start-text" id="game-start-btn">Начать<br>игру</div>
                         <span class = "arrow-right">&gt;</span>
                     </button>
                     <button id="btn-settings" class="btn-large">Настройки</button>  <!-- убрала для настроек класс btn-secondary-->
@@ -35,17 +35,21 @@
             </div>
 
             <div id="settings-panel" class="main-panel hidden">
-                <h2>Настройки</h2>
+                <h2 id="settings-menu-text">Настройки</h2>
                 <div class="setting-item1" >
-                    <label for="music-toggle" class = "label-music"> Музыка</label>
+                    <label for="music-toggle" class = "label-music" id="music-label"> Музыка</label>
                     <button id="music-toggle" class="toggle-btn active">Вкл</button>
                 </div>
                 <div class="setting-item">
-                    <label for="volume-slider" class = "label-volume">Громкость</label>
+                    <label for="volume-slider" class = "label-volume" id="volume-label">Громкость</label>
                     <input id="volume-slider" type="range" min="0" max="100" value="50">
                 </div>
+                <div class="setting-item">
+                    <label for="language-toggle" class = "language-toggle">Язык/Language:</label>
+                    <button id="language-toggle" class="toggle-btn active">ru</button>
+                </div>
                 <button id="btn-back-to-main-menu" class="btn-secondary btn-back">
-                    <span class = "arrow-left">&lt;</span><div>Назад</div>
+                    <span class = "arrow-left">&lt;</span><div class="tr-btn-back">Назад</div>
                 </button>
             </div>
         </div>
@@ -56,11 +60,11 @@
             <div class="mission-screen-card">
                 <div class="mission-screen-header">
                     <div>
-                        <h2>Выбор миссии</h2>
-                        <p class="mission-screen-subtitle">На Марсоходе обнаружены неисправности. <br>Выберите деталь и отремонтируйте её.</p>
+                        <h2 id="mission-select-text">Выбор миссии</h2>
+                        <p class="mission-screen-subtitle" id="mission-select-subtitle">На Марсоходе обнаружены неисправности.<br>Выберите деталь и отремонтируйте её.</p>
                     </div>
                     <button id="btn-back-to-menu" class="btn btn-secondary btn-small btn-back">
-                        <span class = "arrow-left">&lt;</span><div>Назад</div></button>
+                        <span class = "arrow-left">&lt;</span><div class="tr-btn-back">Назад</div></button>
                 </div>
 
                 <div class="mission-layout">
@@ -72,17 +76,17 @@
 
                     <aside class="mission-info-panel">
                         <div class="mission-info-card">
-                            <div class="mission-info-badge">Сломано сейчас</div>
-                            <h3 id="mission-title" class="mission-title">Колесо</h3>
+                            <div class="mission-info-badge" id="mission-select-broken-badge">Сломано сейчас</div>
+                            <h3 id="mission-title" class="mission-title"></h3>
                             <p id="mission-problem-summary" class="mission-problem-summary"></p>
                             <div id="mission-problems" class="mission-problems"></div>
                             <div class="mission-detail-box">
-                                <div class="mission-detail-label">Кратко</div>
+                                <div class="mission-detail-label" id="mission-select-short-desc">Кратко</div>
                                 <div id="mission-problem-details" class="mission-problem-details"></div>
                             </div>
                             <div class="mission-actions">
                                 <button id="btn-mission-start" class="btn btn-primary btn-start">
-                                    <div>Открыть редактор</div>
+                                    <div id="mission-select-open-editor">Открыть редактор</div>
                                     <span class = "arrow-right">&gt;</span>
                                 </button>
                             </div>
@@ -102,8 +106,8 @@
             <div class="game-layout">
                 <section id="editor-panel" class="panel">
                     <div class="panel-header">
-                        <h2>Редактор цепочки</h2>
-                        <span class="editor-hint">Перетащите ноды и соедините их</span>
+                        <h2 id="editor-text">Редактор цепочки</h2>
+                        <span class="editor-hint" id="editor-hint">Перетащите ноды и соедините их</span>
                     </div>
                     <div class="editor-body">
                         <div id="node-palette" class="node-palette"></div>
@@ -117,23 +121,23 @@
                 <aside id="status-panel" class="panel">
                     <div class="panel-header alarm-header">
                         <span id="alarm-light" class="alarm-light"></span>
-                        <h2>Состояние системы</h2>
+                        <h2 id="editor-system-state">Состояние системы</h2>
                     </div>
                     <div class="status-content">
                         <div id="system-grid" class="system-grid"></div>
                         <div id="progress-container">
-                            <label>Прогресс</label>
+                            <label id="editor-progress-label">Прогресс</label>
                             <div class="progress-bar">
                                 <div id="progress-fill" class="progress-fill"></div>
                             </div>
                             <span id="progress-text" class="progress-text">0%</span>
                         </div>
                         <div>
-                            <label>Проблемы</label>
+                            <label id="editor-problems">Проблемы</label>
                             <ul id="problem-list" class="problem-list"></ul>
                         </div>
                         <div>
-                            <label>Лог</label>
+                            <label id="editor-log">Лог</label>
                             <div id="system-log" class="system-log"></div>
                         </div>
                         <button id="btn-back-to-missions" class="btn btn-secondary btn-small">К миссиям</button>
@@ -143,23 +147,11 @@
                 </aside>
             </div>
         </div>
-
-        <div id="mission-animation" class="mission-animation" hidden>
-            <div id="anim-text" class="anim-text"></div>
-        </div>
-
-        <div id="victory-modal" class="modal" hidden>
-            <div class="modal-content victory">
-                <h2>Миссия завершена</h2>
-                <p id="victory-message"></p>
-                <div class="modal-actions">
-                    <button id="btn-victory-restart" class="btn btn-primary">Повторить</button>
-                    <button id="btn-victory-next" class="btn btn-secondary">Следующая</button>
-                </div>
-            </div>
-        </div>
     </section>
 
+    <script>
+        let settings = { music: true, volume: 0.1, language: 'ru'};
+    </script>
     <script src="scripts/litegraph.js"></script>
     <script type="module" src="scripts/app.js"></script>
 </body>
