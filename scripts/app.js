@@ -184,6 +184,11 @@ function initEditor() {
   });
 }
 
+function resetProgress() {
+  settings.completed = [];
+  renderMissionList();
+}
+
 const runButton = document.getElementById('btn-run');
 const restartButton = document.getElementById('btn-restart');
 
