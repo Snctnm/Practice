@@ -51,6 +51,9 @@ function showScreen(screenName) {
     if (screenName === 'editor') {
       editor?.refresh();
     }
+    if (screenName === 'missions') {
+      renderMissionList();
+    }
   }
 }
 
@@ -70,9 +73,27 @@ function updateMissionDetails() {
   const detailsEl = document.getElementById('mission-problem-details');
   const problemsEl = document.getElementById('mission-problems');
   const markersEl = document.getElementById('mission-markers');
+  const broken_now_title = document.getElementById('mission-select-broken-badge')
 
   const level = LEVELS[currentLevelIndex];
   if (!level) return;
+
+  if (settings.completed.includes(level.id) ) {
+    if (titleEl) titleEl.textContent = level.title[settings.language];
+    if (summaryEl) summaryEl.textContent = translateText('mission-select-task-completed', settings.language)
+    if (detailsEl) detailsEl.textContent = translateText('mission-select-task-completed-desc', settings.language)
+    if (markersEl) {
+      markersEl.querySelectorAll('.mission-marker').forEach((marker) => {
+        marker.classList.toggle('active', Number(marker.dataset.index) === currentLevelIndex);
+      });
+    }
+    problemsEl.innerHTML = '';
+    broken_now_title.textContent = translateText('mission-select-completed-badge', settings.language)
+    broken_now_title.classList = ['mission-info-badge-completed']
+    return;
+  }
+  broken_now_title.textContent = translateText('mission-select-broken-badge', settings.language)
+  broken_now_title.classList = ['mission-info-badge']
 
   if (titleEl) titleEl.textContent = level.title[settings.language];
   if (summaryEl) summaryEl.textContent = level.problem[settings.language];
@@ -110,7 +131,7 @@ function renderMissionList() {
 
   markersEl.innerHTML = LEVELS.map((level, index) => `
     <button class="mission-marker ${index === currentLevelIndex ? 'active' : ''}" data-index="${index}" style="left: ${level.position?.left || '50%'}; top: ${level.position?.top || '50%'};">
-      <span class="marker-dot"></span>
+      <span class="${settings.completed.includes(index+1) ? 'marker-dot-completed' : 'marker-dot'}"></span>
       <span class="mission-marker-label">${level.title[settings.language]}</span>
     </button>
   `).join('');
@@ -141,6 +162,7 @@ function initEditor() {
   const loadLevel = (index) => {
     const level = LEVELS[index];
     if (!level) return;
+    if (settings.completed.includes(level.id)) settings.completed.splice(settings.completed.indexOf(level.id), 1);
     editor.setLevel(level);
     document.getElementById('problem-list').innerHTML = level.problems.map((p) => `
       <li class="problem-item"><span class="p-status critical">CRITICAL</span> <span>${p.text[settings.language]}</span></li>
@@ -160,6 +182,11 @@ function initEditor() {
     currentLevelIndex = Math.min(LEVELS.length - 1, currentLevelIndex + 1);
     loadLevel(currentLevelIndex);
   });
+}
+
+function resetProgress() {
+  settings.completed = [];
+  renderMissionList();
 }
 
 const runButton = document.getElementById('btn-run');

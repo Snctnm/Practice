@@ -103,9 +103,10 @@ export class NodeEditor {
         this.progressText.textContent = `0%`
       }, 1500)
     } catch (error) {
-      if (typeof(error) == String) {
+      if (typeof(error) == 'string') {
         if (error == LEVELS[this.level.id-1].editorSuccessMessage) {
           this.progressAnimate()
+          settings.completed.push(this.level.id);
           console.log('Success!')
         } else {
           this.progressFill.style.width = `33.3%`
