@@ -61,8 +61,8 @@
 /*2 панели: панель марсоход с точками + панель с поломками*/
 .mission-layout {
     display: grid;
-    grid-template-columns: 1.3fr 0.8fr;
-    gap: 16px;
+    grid-template-columns: 1.1fr 0.61fr;
+    gap: 10px;
     flex: 1; /*Растянули на всю высоту*/
     min-height: 0;
 }
@@ -117,11 +117,11 @@
     height: 25px;
     border-radius: 999px;
     border: 2px solid rgba(255, 255, 255, 0.92);
-    background: linear-gradient(135deg, #ff7a6b, var(--accent-danger));
+    background: linear-gradient(135deg, rgba(251, 63, 63, 0.993), var(--accent-danger));
     box-shadow: 0 0 0 0 rgba(255, 93, 93, 0.55), inset 0 0 0 3px rgba(255, 255, 255, 0.2);
     animation: missionPulse 1.2s infinite;
     position: relative;
-    outline: 2px solid rgba(255, 93, 93, 0.45);
+    outline: 2px solid rgba(251, 63, 63, 0.731);
     outline-offset: 2px;
 }
 
@@ -152,7 +152,7 @@
     border-radius: 999px;
     background: rgba(7, 10, 15, 0.82);
     color: var(--text-main);
-    font-size: 1rem;
+    font-size: 1.2rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     border: 1px solid var(--border);
@@ -163,11 +163,12 @@
 /*Панель информации о миссии*/
 .mission-info-panel {
     display: flex;
+    margin-right: 40px;
     flex-direction: column;
-    background: color-mix(in oklab, var(--accent-2) 35%, transparent);
+    background: color-mix(in oklab, var(--accent-2) 40%, transparent);
     border: 3px solid color-mix(in oklab, var(--accent) 20%, transparent);
     border-radius: 0px;
-    box-shadow: inset 0px 0px 50px -10px var(--accent-2);
+    box-shadow: inset 0px 0px 70px 10px var(--accent-2);
 }
 
 /*Окно информации о миссии */
@@ -186,9 +187,9 @@
     align-self: flex-start;
     padding: 6px 10px;
     border-radius: 999px;
-    background: rgba(255, 93, 93, 0.12);
-    color: var(--accent-danger);
-    font-size: 1.2rem;
+    background: rgba(255, 93, 93, 0.432);
+    color: color-mix(in oklab, var(--accent-danger) 80%, white);
+    font-size: 1.4rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     margin-left: -4px;
@@ -201,7 +202,7 @@
     border-radius: 999px;
     background: rgba(115, 255, 93, 0.12);
     color: white;
-    font-size: 1.2rem;
+    font-size: 1.4rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     margin-left: -4px;
@@ -210,7 +211,7 @@
 /*Надпись названия миссии сверху на панели информации о миссии*/
 .mission-title {
     margin: 0;
-    font-size: 1.6rem;
+    font-size: 2.1rem;
     color: var(--accent);
     font-family: var(--accent-font);
     letter-spacing: 0.3rem;
@@ -220,9 +221,9 @@
 .mission-problem-summary {
     margin: 0;
     color: var(--text-main);
-
+    letter-spacing: 0.001rem;
     line-height: 1.5;
-    font-size: 1.2rem;
+    font-size: 1.6rem;
 }
 
 /*Настройки проблем миссии*/
@@ -251,7 +252,7 @@
 /*Настройки выбранной активной проблемы на панеле информации о миссии*/
 .problem-chip.active {
     border-color: var(--accent-danger);
-    background: color-mix(in oklab, var(--accent-danger) 25%, transparent);
+    background: color-mix(in oklab, var(--accent-danger) 15%, transparent);
 }
 
 /*Настройки точек проблем миссии на панеле информации о миссии*/
@@ -274,13 +275,13 @@
 
 /*Надписи проблем миссии на панели информации о миссии*/
 .problem-chip-title {
-    font-size: 1.2rem;
+    font-size: 1.6rem;
     font-weight: 600;
 }
 
 /*Надпись "Критично" внутри проблем миссии на панеле информации о миссии*/
 .problem-chip-desc {
-    font-size: 1rem;
+    font-size: 1.3rem;
     color: var(--text-muted);
 }
 
@@ -296,41 +297,38 @@
 }
 
 /*Настройки надписи "КРАТКО" на панеле информации о миссии*/
-.mission-detail-label {
+/* .mission-detail-label {
     font-size: 1.3rem;
     letter-spacing: 0.13em;
     text-transform: uppercase;
     color: var(--text-muted);
     margin-bottom: 6px;
-}
+} */
 
 /*Панель КРАТКО на панеле информации о миссии*/
-.mission-problem-details {
+/* .mission-problem-details {
     color: var(--text-main);
     line-height: 1.4;
     font-size: 1.2rem;
-}
-
-
-
+} */
 
 /*Настройки родителя для кнопок Назад и Открыть Редактор*/
 .mission-actions {
     display: flex;
-    justify-content: space-between;
-    margin-top: auto;
-    flex-shrink: 0;
+    flex-direction: column;
+    justify-content: center;
+    margin-top: 80px;
+    
+    gap: 30px;
 }
 
 /*Кнопка назад*/
 #btn-back-to-menu {
     background: transparent;
     border: none;
-    /* color: var(--text-main); */
-    justify-self:start;
     align-self: center;
     cursor: pointer;
-    font-size: 1.3rem;
+    font-size: 1.4rem;
    
 }
 
@@ -341,8 +339,8 @@
     color: var(--accent);
     cursor: pointer;
     border: none;
-    transition: 120ms ease;
-    font-size: 1.3rem;
+    transition: 180ms ease;
+    font-size: 1.6rem;
     margin-right: 20px;
     text-shadow: 2px 2px 5px color-mix(in srgb, var(--text-title) 65%, transparent);
 }
@@ -361,13 +359,13 @@
 
 /*Пульсация точек выбора миссии*/
 @keyframes missionPulse {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 93, 93, 0.45); }
-    50% { box-shadow: 0 0 0 20px rgba(255, 93, 93, 0); }
+    0%, 100% { box-shadow: 0 0 0 0 rgba(251, 63, 63, 0.788); }
+    50% { box-shadow: 0 0 0 30px rgba(255, 93, 93, 0); }
 }
 
 /*Пульсация точек выбора миссии*/
 @keyframes missionPulseMini {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 93, 93, 0.45); }
+    0%, 100% { box-shadow: 0 0 0 0 rgba(251, 63, 63, 0.715); }
     50% { box-shadow: 0 0 0 9px rgba(255, 93, 93, 0); }
 }
 

@@ -33,7 +33,7 @@
 } */
 
 /*Надпись пухосос*/
-.game-title {
+/* .game-title {
     font-size: 3.2rem;
     font-family: var(--accent-font);
     letter-spacing: 0.12em;
@@ -43,6 +43,26 @@
     color: var(--text-title);
     text-shadow: 5px 0 6px rgba(255, 250, 110, 0.537);
     text-align: center;
+} */
+
+/* .menu-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 100%;
+    height: 200px;
+} */
+
+#pic-game-title {
+    text-align: center;
+}
+
+.img-title {
+    display: inline-block;
+    min-width: 100%;
+    height: auto;
+    margin-bottom: 30px;
+
 }
 
 /*Надпись под пухососом*/

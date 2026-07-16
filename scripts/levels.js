@@ -5,7 +5,7 @@ export const LEVELS = [
     subtitle: {'ru': 'Балансировка привода', 'en': 'Drive shaft'},
     problem: {'ru': 'Одно из колёс вышло из строя, энергия не распределяется равномерно.', 'en': 'One of the wheels is broken, energy is not distributed evenly'},
     hint: {'ru': 'Нужно отбалансировать мощность между левой и правой сторонами марсохода.', 'en': 'The task is to balance the power between the left and right sides of the rover.'},
-    position: { top: '90%', left: '22%' },
+    position: { top: '88%', left: '15%' },
     problems: [
       { id: 'wheel', text: {'ru': 'Ток мотора колеса составляет ноль', 'en': 'The wheel motor current is zero'}, critical: true },
       { id: 'asymmetry', text: {'ru': 'Асимметрия тяги, увод вправо', 'en': 'Thrust asymmetry, pull to the right'}, critical: true }
@@ -24,7 +24,7 @@ export const LEVELS = [
     subtitle: {'ru': 'Восстановление SHERLOC', 'en': 'Recovery of SHERLOC'},
     problem: {'ru': 'Пылезащитная крышка камеры застряла, автофокус не работает.', 'en': 'The camera dust cover is stuck, autofocus does not work.'},
     hint: {'ru': 'Отключите сломанный внутренний фокус и переназначьте фокусировку на резервный канал.', 'en': 'Disable the broken internal focus and reassign focus to the backup channel.'},
-    position: { top: '49%', left: '98%' },
+    position: { top: '59%', left: '60%' },
     problems: [
       { id: 'cover', text: {'ru': 'Крышка камеры - некорректный угол', 'en': 'Camera lid - wrong angle'}, critical: true },
       { id: 'lens', text: {'ru': 'Некорректный автофокус', 'en': 'Incorrect autofocus'}, critical: true }
@@ -42,7 +42,7 @@ export const LEVELS = [
     subtitle: {'ru': 'Рука - манипулятор', 'en': 'Manipulator arm'},
     problem: {'ru': 'Рука-манипулятор потеряла связь из-за повреждённого кабеля.', 'en': 'The robotic arm lost communication due to a damaged cable.'},
     hint: {'ru': 'Переключитесь на резервный кабель и активируйте нагрев для разблокировки.', 'en': 'Switch to the backup cable and activate heating to unlock.'},
-    position: { top: '43%', left: '92%' },
+    position: { top: '52%', left: '56%' },
     problems: [
       { id: 'cable', text: {'ru': 'Основной кабель: обрыв', 'en': 'Main cable is broken'}, critical: true },
       { id: 'calib', text: {'ru': 'Калибровка манипулятора сбита', 'en': 'Manipulator calibration is incorrect'}, critical: false }
@@ -60,7 +60,7 @@ export const LEVELS = [
     subtitle: {'ru': 'Температурный контроль', 'en': 'Temperature control'},
     problem: {'ru': 'Температура аккумуляторов вышла за безопасный диапазон.', 'en': 'Battery temperature is not in safe range'},
     hint: {'ru': 'Стабилизируйте температуру на контроллере', 'en': 'Stabilize temperature on the controller'},
-    position: { top: '52%', left: '25%' },
+    position: { top: '58%', left: '16%' },
     problems: [
       { id: 'battery', text: {'ru': 'Термодатчик: перегрев', 'en': 'Temperature sensor: overheating'}, critical: true },
       { id: 'cooling', text: {'ru': 'Охлаждение не активируется', 'en': 'Cooler is unavailable'}, critical: false }
@@ -78,7 +78,7 @@ export const LEVELS = [
     subtitle: {'ru': 'Резервная антенна', 'en': 'Backup antenna'},
     problem: {'ru': 'Антенна застряла и не может навестись на Землю.', 'en': 'Antenna is stuck and can not point to the Earth.'},
     hint: {'ru': 'Переключитесь на резервную шину и проведите калибровку наведения.', 'en': 'Switch to backup bus and point antenna correctly.'},
-    position: { top: '63%', left: '37%' },
+    position: { top: '68%', left: '23%' },
     problems: [
       { id: 'antenna', text: {'ru': 'Антенна: блокировка поворота', 'en': 'Antenna: moving is blocked'}, critical: true },
       { id: 'bus', text: {'ru': 'Резервная шина не активирована', 'en': 'Backup bus is not used'}, critical: false }

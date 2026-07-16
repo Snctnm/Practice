@@ -20,7 +20,11 @@
     <div id="mission-markers" class="mission-markers hidden"></div>
     <section id="screen-menu" class="screen screen-active">
         <div class="menu-container">
-            <h1 class="game-title" id="game-title">Марсоход</h1>
+            <!-- <h1 class="game-title" id="game-title">Марсоход</h1> -->
+            <div id="pic-game-title" class="pic-game-title">
+                <img class = "img-title" src = "../assets/images/russian-main-title.png" alt = Марсоход>
+            </div>
+
             <p class="subtitle" id="game-subtitle">Система отладки и восстановления бортовых систем</p>
 
             <div id = "menu-panel" class = "main-panel">
@@ -79,17 +83,17 @@
                             <h3 id="mission-title" class="mission-title"></h3>
                             <p id="mission-problem-summary" class="mission-problem-summary"></p>
                             <div id="mission-problems" class="mission-problems"></div>
-                            <div class="mission-detail-box">
+                            <!-- <div class="mission-detail-box">
                                 <div class="mission-detail-label" id="mission-select-short-desc">Кратко</div>
                                 <div id="mission-problem-details" class="mission-problem-details"></div>
-                            </div>
+                            </div> -->
                             <div class="mission-actions">
-                                <button id="btn-back-to-menu" class="btn btn-secondary btn-small btn-back">
-                                    <span class = "arrow-left">&lt;</span><div class="tr-btn-back">Назад</div>
-                                </button>
                                 <button id="btn-mission-start" class="btn btn-primary btn-start">
                                     <div id="mission-select-open-editor">Открыть редактор</div>
                                     <span class = "arrow-right">&gt;</span>
+                                </button>
+                                <button id="btn-back-to-menu" class="btn btn-secondary btn-small btn-back">
+                                    <span class = "arrow-left">&lt;</span><div class="tr-btn-back">Назад</div>
                                 </button>
                             </div>
                         </div>
@@ -145,9 +149,9 @@
                         <div id = "editor-buttons">
                             <button id="btn-run" class="btn btn-primary">Проверка</button>
                             <button id="btn-restart" class="btn btn-secondary">Cброс</button>
-                            <button id="btn-back-to-missions" class="btn btn-secondary btn-back">
+                            <button class="btn btn-secondary btn-back">
                                 <span class = "arrow-left">&lt;</span>
-                                <span>К миссиям</span>
+                                <span id="btn-back-to-missions">К миссиям</span>
                             </button>
                         </div>                       
                     </div>
