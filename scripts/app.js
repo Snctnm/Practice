@@ -53,6 +53,9 @@ function showScreen(screenName) {
     }
     if (screenName === 'missions') {
       renderMissionList();
+      document.getElementById('mission-markers').classList.remove('hidden')
+    } else {
+      document.getElementById('mission-markers').classList.add('hidden')
     }
   }
 }
