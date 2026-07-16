@@ -5,8 +5,8 @@
     width: 100%;
     height: 100vh;
     background:
-        linear-gradient(135deg, rgba(6, 8, 13, 0.6), rgba(11, 17, 26, 0.7)),
-        url('../assets/images/main_menu_background.jpg');
+        /* linear-gradient(135deg, rgba(6, 8, 13, 0.6), rgba(11, 17, 26, 0.7)), */
+        url('../assets/images/vibor-missi.png');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -85,7 +85,7 @@
     min-height: 0;
     border-radius: 0;
     overflow: hidden;
-    background: url('../assets/images/puhosos_original.png');
+    /* background: url('../assets/images/puhosos_original.png'); */
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;
@@ -145,6 +145,7 @@
     text-transform: uppercase;
     border: 1px solid var(--border);
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    z-index: -99991;
 }
 
 /*Панель информации о миссии*/

@@ -252,3 +252,11 @@
 #language-toggle {
     background-color: transparent;
 }
+
+/* кнопка Выкл при наведении курсора */
+#language-toggle:hover{
+    transform: scale(1.1);
+    background: linear-gradient(180deg, var(--accent), var(--accent-2));
+    color: black;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.744);
+}
