@@ -15,8 +15,11 @@ export const TRANSLATION = {
     'mission-select-text': {'ru': 'Выбор миссии', 'en': 'Mission selection'},
     'mission-select-subtitle': {'ru': 'На Марсоходе обнаружены неисправности.<br>Выберите деталь и отремонтируйте её.', 'en': 'Malfunctions have been detected on the Mars rover.<br>Select a part and repair it.'},
     'mission-select-broken-badge': {'ru': 'Сломано сейчас', 'en': 'Broken now'},
+    'mission-select-completed-badge': {'ru': 'Выполнено', 'en': 'Completed'},
     'mission-select-short-desc': {'ru': 'Кратко', 'en': 'Short description'},
     'mission-select-open-editor': {'ru': 'Открыть редактор', 'en': 'Open editor'},
+    'mission-select-task-completed': {'ru': 'Задача выполнена!', 'en': 'Task Completed!'},
+    'mission-select-task-completed-desc': {'ru': 'Задача успешно выполнена, но вы можете решить ее заново, перейдя в редактор (прогресс сбросится)', 'en': 'This task is completed, but you can try it again by opening editor (progress on this task will be lost)'},
     // index.html Редактор
     'editor-text': {'ru': 'Нодовый редактор', 'en': 'Node editor'},
     'editor-hint': {'ru': 'Перетащите ноды и соедините их', 'en': 'Drag nodes and connect them'},
@@ -131,7 +134,6 @@ export function translateIndex(lang) {
     for (let i = 0; i < b_btns.length; i++) b_btns[i].innerHTML = translateText('tr-btn-back', lang)
     document.getElementById('mission-select-text').innerHTML = translateText('mission-select-text', lang)
     document.getElementById('mission-select-subtitle').innerHTML = translateText('mission-select-subtitle', lang)
-    document.getElementById('mission-select-broken-badge').innerHTML = translateText('mission-select-broken-badge', lang)
     document.getElementById('mission-select-short-desc').innerHTML = translateText('mission-select-short-desc', lang)
     document.getElementById('mission-select-open-editor').innerHTML = translateText('mission-select-open-editor', lang)
     document.getElementById('editor-text').innerHTML = translateText('editor-text', lang)
