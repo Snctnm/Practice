@@ -70,7 +70,6 @@
     width: 900px;
     height: auto;
     /* margin-bottom: 30px; */
-
 }
 
 /*Надпись под пухососом*/
@@ -269,7 +268,7 @@
 #btn-back-to-main-menu {
     margin-top: 40px;
     margin-left: -4px;
-    
+    width: 150px;
 }
 
 /*Настройка скрывающая панель настроек*/
