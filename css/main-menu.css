@@ -53,25 +53,34 @@
     height: 200px;
 } */
 
+.title-menu {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
 #pic-game-title {
     text-align: center;
 }
 
 .img-title {
     display: inline-block;
-    min-width: 100%;
+    width: 900px;
     height: auto;
-    margin-bottom: 30px;
+    /* margin-bottom: 30px; */
 
 }
 
 /*Надпись под пухососом*/
 .subtitle {
     font-family: var(--main-font);
-    font-size: 1.8rem;
+    font-size: 1.9rem;
     color: var(--text-main);
     margin-bottom: 28px;
     letter-spacing: 0.001rem;
+    text-align: center;
 }
 
 /*Панель */
@@ -85,7 +94,7 @@
     min-height: 350px;
     padding: 40px;      
     box-sizing: border-box;
-    margin: 40px auto 0 auto;
+    /* margin: 40px auto 0 auto; */
     
     display: flex;
     flex-direction: column;

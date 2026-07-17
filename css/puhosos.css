@@ -44,8 +44,9 @@
 /*Надпись "ВЫБОР МИССИИ" в верхней части панели выбора миссии*/
 .mission-screen-header h2 {
     text-transform: uppercase;
-    font-size: 1.8rem;
+    font-size: 2.4rem;
     color: var(--text-title);
+    text-shadow: 3px 0px 6px var(--accent);
 }
 
 /*Текст в верхней панели выбора миссии*/
@@ -53,9 +54,9 @@
     margin: 8px auto 0;
     color: var(--text-main);
     max-width: 850px;
-    line-height: 1.6;
+    line-height: 1.3;
     text-align: center;
-    font-size: 1.6rem;
+    font-size: 1.9rem;
 }
 
 /*2 панели: панель марсоход с точками + панель с поломками*/
@@ -152,7 +153,7 @@
     border-radius: 999px;
     background: rgba(7, 10, 15, 0.82);
     color: var(--text-main);
-    font-size: 1.2rem;
+    font-size: 1.3rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     border: 1px solid var(--border);
@@ -189,7 +190,7 @@
     border-radius: 999px;
     background: rgba(255, 93, 93, 0.432);
     color: color-mix(in oklab, var(--accent-danger) 80%, white);
-    font-size: 1.4rem;
+    font-size: 1.6rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     margin-left: -4px;
@@ -202,7 +203,7 @@
     border-radius: 999px;
     background: rgba(115, 255, 93, 0.12);
     color: white;
-    font-size: 1.4rem;
+    font-size: 1.6rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     margin-left: -4px;
@@ -211,7 +212,7 @@
 /*Надпись названия миссии сверху на панели информации о миссии*/
 .mission-title {
     margin: 0;
-    font-size: 2.1rem;
+    font-size: 2.3rem;
     color: var(--accent);
     font-family: var(--accent-font);
     letter-spacing: 0.3rem;
@@ -223,15 +224,15 @@
     color: var(--text-main);
     letter-spacing: 0.001rem;
     line-height: 1.5;
-    font-size: 1.6rem;
+    font-size: 1.8rem;
 }
 
 /*Настройки проблем миссии*/
 .mission-problems {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    
+    gap: 13px;
+    margin-top: 10px;
 }
 
 /*Параметры проблем миссии на панеле информации о миссии*/
@@ -275,13 +276,13 @@
 
 /*Надписи проблем миссии на панели информации о миссии*/
 .problem-chip-title {
-    font-size: 1.6rem;
+    font-size: 1.8rem;
     font-weight: 600;
 }
 
 /*Надпись "Критично" внутри проблем миссии на панеле информации о миссии*/
 .problem-chip-desc {
-    font-size: 1.3rem;
+    font-size: 1.5rem;
     color: var(--text-muted);
 }
 
@@ -317,9 +318,9 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    margin-top: 80px;
+    margin-top: 100px;
     
-    gap: 30px;
+    gap: 40px;
 }
 
 /*Кнопка назад*/
@@ -328,8 +329,7 @@
     border: none;
     align-self: center;
     cursor: pointer;
-    font-size: 1.4rem;
-   
+    font-size: 1.7rem;
 }
 
 /*Кнопка "Открыть редактор" миссии*/
@@ -340,8 +340,7 @@
     cursor: pointer;
     border: none;
     transition: 180ms ease;
-    font-size: 1.6rem;
-    margin-right: 20px;
+    font-size: 1.9rem;
     text-shadow: 2px 2px 5px color-mix(in srgb, var(--text-title) 65%, transparent);
 }
 
