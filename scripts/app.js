@@ -77,7 +77,7 @@ function updateMissionDetails() {
   const problemsEl = document.getElementById('mission-problems');
   const markersEl = document.getElementById('mission-markers');
   const broken_now_title = document.getElementById('mission-select-broken-badge')
-
+  const breakdowns_title = document.getElementById('mission-breakdowns-title')
   const level = LEVELS[currentLevelIndex];
   if (!level) return;
 
@@ -93,8 +93,12 @@ function updateMissionDetails() {
     problemsEl.innerHTML = '';
     broken_now_title.textContent = translateText('mission-select-completed-badge', settings.language)
     broken_now_title.classList = ['mission-info-badge-completed']
+    if (breakdowns_title) breakdowns_title.classList.add('hidden');
     return;
   }
+
+  if (breakdowns_title) breakdowns_title.classList.remove('hidden');
+
   broken_now_title.textContent = translateText('mission-select-broken-badge', settings.language)
   broken_now_title.classList = ['mission-info-badge']
 
@@ -167,6 +171,7 @@ function initEditor() {
     if (!level) return;
     if (settings.completed.includes(level.id)) settings.completed.splice(settings.completed.indexOf(level.id), 1);
     editor.setLevel(level);
+
     document.getElementById('problem-list').innerHTML = level.problems.map((p) => `
       <li class="problem-item"><span class="p-status critical">CRITICAL</span> <span>${p.text[settings.language]}</span></li>
     `).join('');
