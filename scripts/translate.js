@@ -3,7 +3,7 @@ export const TRANSLATION = {
     'tr-btn-back': {'ru': 'Назад', 'en': 'Go Back'},
     // index.html Заставка
     'index-page-title': {'ru': 'МАРСОХОД - Починка', 'en': "MARSROVER - Fixing"},
-    'index-game-title': {'ru': 'Марсоход', 'en': 'Mars Rover'},
+    // 'index-game-title': {'ru': 'Марсоход', 'en': 'Mars Rover'}, - заменено на картинку
     'index-subtitle': {'ru': 'Система отладки и восстановления бортовых систем', 'en': 'Onboard systems debugging and recovery system'},
     'index-main-menu-text': {'ru': 'Главное меню', 'en': 'Main menu'},
     'index-game-start-btn': {'ru': 'Начать<br>игру', 'en': 'Start<br>game'},
@@ -15,8 +15,9 @@ export const TRANSLATION = {
     'mission-select-text': {'ru': 'Выбор миссии', 'en': 'Mission selection'},
     'mission-select-subtitle': {'ru': 'На Марсоходе обнаружены неисправности.<br>Выберите деталь и отремонтируйте её.', 'en': 'Malfunctions have been detected on the Mars rover.<br>Select a part and repair it.'},
     'mission-select-broken-badge': {'ru': 'Сломано сейчас', 'en': 'Broken now'},
+    'mission-breakdowns-title': {'ru': 'Поломки:', 'en': 'Breakdowns:'}, //добавила
     'mission-select-completed-badge': {'ru': 'Выполнено', 'en': 'Completed'},
-    'mission-select-short-desc': {'ru': 'Кратко', 'en': 'Short description'},
+    // 'mission-select-short-desc': {'ru': 'Кратко', 'en': 'Short description'},
     'mission-select-open-editor': {'ru': 'Открыть редактор', 'en': 'Open editor'},
     'mission-select-task-completed': {'ru': 'Задача выполнена!', 'en': 'Task Completed!'},
     'mission-select-task-completed-desc': {'ru': 'Задача успешно выполнена, но вы можете решить ее заново, перейдя в редактор (прогресс сбросится)', 'en': 'This task is completed, but you can try it again by opening editor (progress on this task will be lost)'},
@@ -122,7 +123,20 @@ export function translateNodeIO(item, lang) {
 
 export function translateIndex(lang) {
     document.title = translateText('index-page-title', lang)
-    document.getElementById('game-title').innerHTML = translateText('index-game-title', lang)
+    if (lang == 'en') {
+        document.getElementById('english-game-title').classList.remove('hidden');
+        document.getElementById('russian-game-title').classList.add('hidden');
+    }
+    else {
+        document.getElementById('english-game-title').classList.add('hidden');
+        document.getElementById('russian-game-title').classList.remove('hidden');
+    }
+    if (settings.language == 'ru') 
+        document.getElementById('music-toggle').textContent = settings.music ? 'Вкл' : 'Выкл';
+    else 
+        document.getElementById('music-toggle').textContent = settings.music ? 'On' : 'Off';
+
+    // document.getElementById('game-title').innerHTML = translateText('index-game-title', lang)
     document.getElementById('game-subtitle').innerHTML = translateText('index-subtitle', lang)
     document.getElementById('main-menu-text').innerHTML = translateText('index-main-menu-text', lang)
     document.getElementById('game-start-btn').innerHTML = translateText('index-game-start-btn', lang)
@@ -134,9 +148,10 @@ export function translateIndex(lang) {
     for (let i = 0; i < b_btns.length; i++) b_btns[i].innerHTML = translateText('tr-btn-back', lang)
     document.getElementById('mission-select-text').innerHTML = translateText('mission-select-text', lang)
     document.getElementById('mission-select-subtitle').innerHTML = translateText('mission-select-subtitle', lang)
-    document.getElementById('mission-select-short-desc').innerHTML = translateText('mission-select-short-desc', lang)
-    document.getElementById('mission-select-open-editor').innerHTML = translateText('mission-select-open-editor', lang)
-    document.getElementById('editor-text').innerHTML = translateText('editor-text', lang)
+    document.getElementById('mission-breakdowns-title').innerHTML = translateText('mission-breakdowns-title', lang) //добавила
+    // document.getElementById('mission-select-short-desc').innerHTML = translateText('mission-select-short-desc', lang)
+    document.getElementById('mission-select-open-editor').innerHTML = translateText('mission-select-open-editor', lang) 
+    document.getElementById('editor-text').innerHTML = translateText('editor-text', lang) //добавила
     document.getElementById('editor-hint').innerHTML = translateText('editor-hint', lang)
     document.getElementById('editor-system-state').innerHTML = translateText('editor-system-state', lang)
     document.getElementById('editor-progress-label').innerHTML = translateText('editor-progress-label', lang)
@@ -144,9 +159,5 @@ export function translateIndex(lang) {
     document.getElementById('editor-problems').innerHTML = translateText('editor-problems', lang)
     document.getElementById('btn-back-to-missions').innerHTML = translateText('editor-to-missions', lang)
     document.getElementById('btn-restart').innerHTML = translateText('editor-reset', lang)
-    document.getElementById('btn-run').innerHTML = translateText('editor-check', lang)
-    if (settings.language == 'ru') 
-        document.getElementById('music-toggle').textContent = settings.music ? 'Вкл' : 'Выкл';
-    else 
-        document.getElementById('music-toggle').textContent = settings.music ? 'On' : 'Off';
+    document.getElementById('btn-run').innerHTML = translateText('editor-check', lang)    
 }

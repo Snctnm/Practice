@@ -231,7 +231,7 @@
     color: var(--accent-danger);
     font-family: var(--accent-font);
     font-size: 1.5rem;
-    text-shadow: 2px 2px 3px var(--shadow);
+    text-shadow: 2px 2px 4px rgba(255, 0, 0, 0.521);
 }
 
 /*Настройки проблем миссии*/
@@ -254,14 +254,14 @@
     border: 1px solid var(--border);
     background: color-mix(in oklab, var(--bg-dark) 35%, transparent);
     color: var(--text-main);
-    cursor: pointer;
+    /* cursor: pointer; */
 }
 
 /*Настройки выбранной активной проблемы на панеле информации о миссии*/
-.problem-chip.active {
+/* .problem-chip.active {
     border-color: var(--accent-danger);
     background: color-mix(in oklab, var(--accent-danger) 15%, transparent);
-}
+} */
 
 /*Настройки точек проблем миссии на панеле информации о миссии*/
 .problem-dot {
