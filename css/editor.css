@@ -333,8 +333,7 @@
 }
 
 .system-log {
-    height: max-content;
-    max-height: 25vw;
+    height: 18vh;
     padding: 8px;
     background: rgba(0, 0, 0, 0.22);
     border: 1px solid var(--border);
