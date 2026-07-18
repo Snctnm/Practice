@@ -93,7 +93,7 @@ export class NodeEditor {
     try {
       this.graph.runStep();
       this.progressFill.style.width = `33.3%`
-      this.progressText.textContent = `33.3% `+ LEVELS[this.level.id-1].animationSteps[0]
+      this.progressText.textContent = `33.3% `+ LEVELS[this.level.id-1].animationSteps[settings.language][0]
       if (settings.language == 'ru')
         this.log.innerHTML = `Отсутствует выходная нода "${translateText("node-"+LEVELS[this.level.id-1].endNode, settings.language)}"!`;
       else 
@@ -110,7 +110,7 @@ export class NodeEditor {
           console.log('Success!')
         } else {
           this.progressFill.style.width = `33.3%`
-          this.progressText.textContent = `33.3% `+ LEVELS[this.level.id-1].animationSteps[0]
+          this.progressText.textContent = `33.3% `+ LEVELS[this.level.id-1].animationSteps[settings.language][0]
           if (settings.language == 'ru')
             this.log.innerHTML = `Отсутствует выходная нода "${translateText("node-"+LEVELS[this.level.id-1].endNode, settings.language)}"!`;
           else 
@@ -122,7 +122,7 @@ export class NodeEditor {
         }
       } else {
         this.progressFill.style.width = `33.3%`
-        this.progressText.textContent = `33.3% `+ LEVELS[this.level.id-1].animationSteps[0]
+        this.progressText.textContent = `33.3% `+ LEVELS[this.level.id-1].animationSteps[settings.language][0]
         if (settings.language == 'ru') {
           this.log.innerHTML = `Элемент "${translateText("node-"+error.node, settings.language)}" ожидал сигнал или значение "${translateNodeIO(error.expected, settings.language)}" от элемента "${translateText("node-"+error.from, settings.language)}", но не получил его, либо получил некорректный сигнал!`
         } else {
@@ -157,14 +157,14 @@ export class NodeEditor {
     this.progressText.textContent = `0%`
     this.log.innerHTML = ''
     this.progressFill.style.width = `33.3%`
-    this.progressText.textContent = `33.3% `+ LEVELS[this.level.id-1].animationSteps[0]
+    this.progressText.textContent = `33.3% `+ LEVELS[this.level.id-1].animationSteps[settings.language][0]
     setTimeout(() => {
       this.progressFill.style.width = `66.7%`
-      this.progressText.textContent = `66.7% `+ LEVELS[this.level.id-1].animationSteps[1]
+      this.progressText.textContent = `66.7% `+ LEVELS[this.level.id-1].animationSteps[settings.language][1]
     }, 1500)
     setTimeout(() => {
       this.progressFill.style.width = `100%`
-      this.progressText.textContent = `100% `+ LEVELS[this.level.id-1].animationSteps[2]
+      this.progressText.textContent = `100% `+ LEVELS[this.level.id-1].animationSteps[settings.language][2]
     }, 3000)
     setTimeout(
       () => {
