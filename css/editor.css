@@ -333,7 +333,7 @@
 }
 
 .system-log {
-    height: 160px;
+    height: 270px;
     padding: 8px;
     background: rgba(0, 0, 0, 0.22);
     border: 1px solid var(--border);
