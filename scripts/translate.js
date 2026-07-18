@@ -136,7 +136,6 @@ export function translateIndex(lang) {
     else 
         document.getElementById('music-toggle').textContent = settings.music ? 'On' : 'Off';
 
-    // document.getElementById('game-title').innerHTML = translateText('index-game-title', lang)
     document.getElementById('game-subtitle').innerHTML = translateText('index-subtitle', lang)
     document.getElementById('main-menu-text').innerHTML = translateText('index-main-menu-text', lang)
     document.getElementById('game-start-btn').innerHTML = translateText('index-game-start-btn', lang)
@@ -148,10 +147,9 @@ export function translateIndex(lang) {
     for (let i = 0; i < b_btns.length; i++) b_btns[i].innerHTML = translateText('tr-btn-back', lang)
     document.getElementById('mission-select-text').innerHTML = translateText('mission-select-text', lang)
     document.getElementById('mission-select-subtitle').innerHTML = translateText('mission-select-subtitle', lang)
-    document.getElementById('mission-breakdowns-title').innerHTML = translateText('mission-breakdowns-title', lang) //добавила
-    // document.getElementById('mission-select-short-desc').innerHTML = translateText('mission-select-short-desc', lang)
+    document.getElementById('mission-breakdowns-title').innerHTML = translateText('mission-breakdowns-title', lang)
     document.getElementById('mission-select-open-editor').innerHTML = translateText('mission-select-open-editor', lang) 
-    document.getElementById('editor-text').innerHTML = translateText('editor-text', lang) //добавила
+    document.getElementById('editor-text').innerHTML = translateText('editor-text', lang)
     document.getElementById('editor-hint').innerHTML = translateText('editor-hint', lang)
     document.getElementById('editor-system-state').innerHTML = translateText('editor-system-state', lang)
     document.getElementById('editor-progress-label').innerHTML = translateText('editor-progress-label', lang)

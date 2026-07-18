@@ -61,8 +61,6 @@ function showScreen(screenName) {
 }
 
 function openSettings() {
-
-  console.log(1)
   if (menuButtons) menuButtons.classList.add('hidden');
   if (settingsPanel) settingsPanel.classList.remove('hidden');
 }
